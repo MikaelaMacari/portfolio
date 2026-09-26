@@ -29,16 +29,16 @@
       "pharmzenith": "Pharmzenith",
       "regionIntelligence": "Platformă de Informații Regionale"
     },
-    "wip": {
-      "pill": "ÎN LUCRU",
-      "text": "În dezvoltare — revino curând."
-    },
     "cta": {
       "live": "Demo live →"
     },
     "pharmzenith": {
       "title": "Pharmzenith",
       "description": "O landing page construită independent pentru un produs SaaS de gestionare a inventarului, proiectată și lansată integral de mine, live în producție."
+    },
+    "regionIntelligence": {
+      "title": "Platformă de Informații Regionale",
+      "description": "Un hub de date regionale pentru licitații, granturi, organizații și știri — frontend Angular peste un API NestJS, Prisma și PostgreSQL, cu date exemplu."
     }
   },
   "About": {

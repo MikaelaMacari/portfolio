@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { LiveProjectPanel } from "./live-project-panel";
 import { ProjectTabs } from "./project-tabs";
 import { PROJECTS } from "./projects.data";
-import { WipProjectPanel } from "./wip-project-panel";
 
 export async function FeaturedProjects() {
   const t = await getTranslations("FeaturedProjects");
@@ -12,12 +11,7 @@ export async function FeaturedProjects() {
     id: project.id,
     number: project.number,
     tabLabel: t(`tabs.${project.id}`),
-    content:
-      project.kind === "live" ? (
-        <LiveProjectPanel project={project} />
-      ) : (
-        <WipProjectPanel project={project} />
-      ),
+    content: <LiveProjectPanel project={project} />,
   }));
 
   return (
