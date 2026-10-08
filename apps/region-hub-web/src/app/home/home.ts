@@ -4,7 +4,7 @@ import { Component } from "@angular/core";
 import { API_BASE_URL } from "@/app/api";
 
 @Component({
-  selector: "app-home",
+  selector: "rh-home",
   templateUrl: "./home.html",
   styleUrl: "./home.css",
 })

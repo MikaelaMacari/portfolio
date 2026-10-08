@@ -1,0 +1,14 @@
+<div
+  class="flex items-center gap-2 rounded-lg border border-line-strong bg-ink-3 px-3 py-2 focus-within:border-teal"
+>
+  <span class="shrink-0 text-[.85rem] text-muted" aria-hidden="true">⌕</span>
+  <input
+    type="text"
+    autocomplete="off"
+    aria-label="Search"
+    class="min-w-0 flex-1 border-none bg-transparent font-mono text-[.8rem] text-paper outline-none placeholder:text-muted"
+    [placeholder]="
+      isDesktop() ? 'Search tenders, grants, organizations, news…' : 'Search…'
+    "
+  />
+</div>

@@ -11,6 +11,8 @@
     "test": "ng test --watch=false"
   },
   "dependencies": {
+    "@angular/aria": "^22.2.0",
+    "@angular/cdk": "^22.2.0",
     "@angular/common": "^22.2.0",
     "@angular/compiler": "^22.2.0",
     "@angular/core": "^22.2.0",
@@ -25,9 +27,12 @@
     "@angular/cli": "^22.2.0",
     "@angular/compiler-cli": "^22.2.0",
     "@repo/eslint-config": "workspace:*",
+    "@repo/tokens": "workspace:*",
     "@repo/typescript-config": "workspace:*",
+    "@tailwindcss/postcss": "catalog:",
     "eslint": "catalog:",
     "jsdom": "^30.0.0",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "^5.0.0"
   }

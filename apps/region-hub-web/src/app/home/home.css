@@ -1,7 +1,7 @@
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--amber);
+  color: var(--color-amber);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin: 0 0 8px;
@@ -13,7 +13,7 @@
 }
 
 .sub {
-  color: var(--muted);
+  color: var(--color-muted);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   margin: 0 0 24px;
@@ -23,23 +23,23 @@
   display: inline-flex;
   gap: 12px;
   align-items: center;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--color-line-strong);
   border-radius: var(--radius);
-  background: var(--ink-2);
+  background: var(--color-ink-2);
   padding: 12px 16px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
 }
 
 .label {
-  color: var(--muted);
+  color: var(--color-muted);
   text-transform: uppercase;
 }
 
 .ok {
-  color: var(--teal);
+  color: var(--color-teal);
 }
 
 .error {
-  color: var(--amber);
+  color: var(--color-amber);
 }
