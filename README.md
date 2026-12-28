@@ -60,7 +60,7 @@ in `.env.example`.
 | ----------------- | ------------------------------------- |
 | `pnpm dev`        | Run all apps in dev mode              |
 | `pnpm build`      | Build everything through Turborepo    |
-| `pnpm lint`       | ESLint across the workspace           |
+| `pnpm lint`       | ESLint, plus Pint and Larastan (PHP)  |
 | `pnpm type-check` | `tsc --noEmit` across the TS packages |
 | `pnpm test`       | Run package test suites               |
 | `pnpm format`     | Prettier write                        |
