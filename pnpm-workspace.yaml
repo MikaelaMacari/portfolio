@@ -9,9 +9,9 @@ onlyBuiltDependencies:
   - "@parcel/watcher"
 
 catalog:
-  # Pinned to 5.9 (not 7.0): typescript-eslint hard-refuses TS >= 7 today.
+  # Pinned to 6.0 (not 7.0): typescript-eslint supports <6.1, Angular 22 requires >=6.0 <6.1.
   # See https://github.com/typescript-eslint/typescript-eslint/issues/10940
-  typescript: ~5.9.3
+  typescript: ~6.0.3
   "@types/node": ^26.5.0
 
   react: 19.2.8
@@ -47,4 +47,7 @@ catalog:
 allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
   unrs-resolver: true

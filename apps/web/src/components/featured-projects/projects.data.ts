@@ -27,6 +27,6 @@ export const PROJECTS: Project[] = [
     id: "regionIntelligence",
     kind: "wip",
     number: "02",
-    stack: ["Angular", "TypeScript", "NestJS", "REST"],
+    stack: ["Angular", "TypeScript", "Laravel", "REST"],
   },
 ];

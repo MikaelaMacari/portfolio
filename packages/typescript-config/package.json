@@ -4,6 +4,7 @@
   "private": true,
   "license": "MIT",
   "files": [
+    "angular.json",
     "base.json",
     "nextjs.json",
     "react-library.json"

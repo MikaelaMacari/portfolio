@@ -65,7 +65,9 @@ export function TourOverlay({
         aria-hidden
         className="fixed inset-0 z-200"
         style={
-          spotlightRect ? undefined : { backgroundColor: "rgba(8,11,14,0.72)" }
+          spotlightRect
+            ? undefined
+            : { backgroundColor: "var(--color-overlay)" }
         }
       />
 
@@ -79,7 +81,7 @@ export function TourOverlay({
             width: spotlightRect.width + 12,
             height: spotlightRect.height + 12,
             boxShadow:
-              "0 0 0 4px var(--color-amber), 0 0 0 9999px rgba(8,11,14,0.72)",
+              "0 0 0 4px var(--color-amber), 0 0 0 9999px var(--color-overlay)",
           }}
         />
       ) : null}
@@ -93,8 +95,8 @@ export function TourOverlay({
         onKeyDown={trapFocus}
         className={
           isCentered
-            ? "fixed top-1/2 left-1/2 z-202 w-85 max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-paper/18 bg-ink-2 p-5 text-center shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7)] focus:outline-none"
-            : "fixed z-202 w-75 max-w-[calc(100vw-32px)] rounded-xl border border-paper/18 bg-ink-2 p-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7)] transition-[top,left] duration-300 ease-out focus:outline-none"
+            ? "fixed top-1/2 left-1/2 z-202 w-85 max-w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-paper/18 bg-ink-2 p-5 text-center shadow-dialog focus:outline-none"
+            : "fixed z-202 w-75 max-w-[calc(100vw-32px)] rounded-xl border border-paper/18 bg-ink-2 p-5 shadow-dialog transition-[top,left] duration-300 ease-out focus:outline-none"
         }
         style={
           isCentered
@@ -150,7 +152,7 @@ export function TourOverlay({
           <button
             type="button"
             onClick={onNext}
-            className="cursor-pointer rounded-md border border-amber bg-amber px-4 py-2.25 font-mono text-[0.78rem] font-semibold text-ink transition-colors hover:bg-[#f2b25a]"
+            className="cursor-pointer rounded-md border border-amber bg-amber px-4 py-2.25 font-mono text-[0.78rem] font-semibold text-ink transition-colors hover:bg-amber-hover"
           >
             {t(step.nextLabelKey ?? "next")}
           </button>

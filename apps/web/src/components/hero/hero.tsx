@@ -58,7 +58,7 @@ export async function Hero() {
             <div className="flex flex-wrap gap-3.5">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-md border border-amber bg-amber px-4.5 py-2.5 font-mono text-[0.76rem] font-semibold tracking-[0.03em] text-ink uppercase transition-colors hover:bg-[#f2b25a]"
+                className="inline-flex items-center gap-2 rounded-md border border-amber bg-amber px-4.5 py-2.5 font-mono text-[0.76rem] font-semibold tracking-[0.03em] text-ink uppercase transition-colors hover:bg-amber-hover"
               >
                 {t("ctaProjects")}
               </a>

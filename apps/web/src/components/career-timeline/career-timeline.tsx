@@ -44,7 +44,7 @@ export async function CareerTimeline() {
             <div className="flex w-full flex-col gap-3.5">
               <a
                 href="mailto:mikaela.malanici@gmail.com"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-amber bg-amber px-4.5 py-2.5 font-mono text-[0.76rem] font-semibold tracking-[0.03em] text-ink uppercase transition-colors hover:bg-[#f2b25a]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-amber bg-amber px-4.5 py-2.5 font-mono text-[0.76rem] font-semibold tracking-[0.03em] text-ink uppercase transition-colors hover:bg-amber-hover"
               >
                 {tContact("email")}
               </a>

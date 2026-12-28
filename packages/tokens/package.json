@@ -3,11 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Design tokens ported from the portfolio mockups. Ships plain CSS custom properties, a Tailwind v4 theme, and SCSS variables.",
+  "description": "Design tokens ported from the portfolio mockups. Ships a Tailwind v4 theme exposed as CSS variables, and Next.js fonts.",
   "exports": {
-    "./tokens.css": "./src/tokens.css",
     "./theme.css": "./src/theme.css",
-    "./tokens.scss": "./src/tokens.scss",
     "./fonts": "./src/fonts.ts"
   },
   "files": [
