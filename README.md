@@ -23,7 +23,7 @@ apps/
 packages/
   typescript-config/    @repo/typescript-config — base / nextjs / react-library / angular / node presets
   eslint-config/        @repo/eslint-config — flat-config presets (base / next / react-internal)
-  tokens/               @repo/tokens — design tokens as CSS vars, Tailwind v4 theme, SCSS
+  tokens/               @repo/tokens — design tokens: Tailwind v4 theme as CSS vars, fonts
   types/                @repo/types — shared domain + API contract types
 ```
 
