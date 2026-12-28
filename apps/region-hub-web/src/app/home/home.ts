@@ -1,7 +1,7 @@
 import { httpResource } from "@angular/common/http";
 import { Component } from "@angular/core";
 
-import { API_BASE_URL } from "@/app/api";
+import { API_BASE_URL } from "@/app/core/models/api.constants";
 
 @Component({
   selector: "rh-home",
