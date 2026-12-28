@@ -12,7 +12,7 @@ class CountryResource extends CountrySummaryResource
 
         return [
             ...parent::toArray($request),
-            'continent' => $country->region->only(['slug', 'name']),
+            'region' => $country->region->only(['slug', 'name']),
             'capitalCity' => $country->capital_city,
             'incomeLevel' => $country->income_level,
             'population' => $country->population,

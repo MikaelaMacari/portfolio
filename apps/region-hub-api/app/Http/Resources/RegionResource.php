@@ -6,7 +6,7 @@ use App\Models\Region;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ContinentResource extends JsonResource
+class RegionResource extends JsonResource
 {
     public function toArray(Request $request): array
     {

@@ -45,7 +45,7 @@ beforeEach(function () {
     Sleep::fake();
 });
 
-it('imports countries with their continent and figures', function () {
+it('imports countries with their region and figures', function () {
     fakeWorldBank(
         [worldBankCountry('KE', 'KEN', 'Kenya'), worldBankCountry('EG', 'EGY', 'Egypt, Arab Rep.')],
         ['KEN' => 56432944],
@@ -73,7 +73,7 @@ it('stores no income level for an unclassified country', function () {
     expect(Country::query()->sole()->income_level)->toBeNull();
 });
 
-it('skips group entries and reports countries without a continent', function () {
+it('skips group entries and reports countries without a region', function () {
     fakeWorldBank([
         worldBankCountry('KE', 'KEN', 'Kenya'),
         worldBankCountry('1W', 'WLD', 'World', regionId: 'NA'),
@@ -81,7 +81,7 @@ it('skips group entries and reports countries without a continent', function () 
     ]);
 
     $this->artisan('countries:import')
-        ->expectsOutputToContain('No continent for: ZZ')
+        ->expectsOutputToContain('No region for: ZZ')
         ->assertSuccessful();
 
     expect(Country::query()->pluck('iso2_code')->all())->toBe(['KE']);
@@ -147,9 +147,9 @@ it('keeps saved figures when an indicator comes back empty', function () {
     expect(Country::query()->sole()->population)->toBe(56432944);
 });
 
-it('assigns every listed country to exactly one continent', function () {
+it('assigns every listed country to exactly one region', function () {
     $data = json_decode(file_get_contents(database_path('data/countries.json')), true);
-    $codes = collect($data['continents'])->flatten();
+    $codes = collect($data['regions'])->flatten();
 
     expect($codes->duplicates()->all())->toBe([])
         ->and($codes)->toHaveCount(217);

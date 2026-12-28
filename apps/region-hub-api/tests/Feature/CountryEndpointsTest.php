@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('lists countries grouped by continent in alphabetical order', function () {
+it('lists countries grouped by region in alphabetical order', function () {
     $europe = Region::factory()->create(['name' => 'Europe', 'slug' => 'europe']);
     $africa = Region::factory()->create(['name' => 'Africa', 'slug' => 'africa']);
     Country::factory()->for($europe)->create(['name' => 'Moldova', 'slug' => 'moldova', 'iso2_code' => 'MD']);
@@ -26,7 +26,7 @@ it('lists countries grouped by continent in alphabetical order', function () {
         ]);
 });
 
-it('returns one country with its continent and figures', function () {
+it('returns one country with its region and figures', function () {
     $europe = Region::factory()->create(['name' => 'Europe', 'slug' => 'europe']);
     Country::factory()->for($europe)->create([
         'name' => 'Moldova',
@@ -46,7 +46,7 @@ it('returns one country with its continent and figures', function () {
             'name' => 'Moldova',
             'flagUrl' => 'https://flagcdn.com/md.svg',
             'isPopular' => false,
-            'continent' => ['slug' => 'europe', 'name' => 'Europe'],
+            'region' => ['slug' => 'europe', 'name' => 'Europe'],
             'capitalCity' => 'Chisinau',
             'incomeLevel' => 'Upper middle income',
             'population' => 2377108,

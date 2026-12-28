@@ -23,23 +23,23 @@ class ImportCountriesSupervisor
         $population = $this->worldBank->fetchLatestIndicator('SP.POP.TOTL');
         $gdpPerCapita = $this->worldBank->fetchLatestIndicator('NY.GDP.PCAP.CD');
         $data = File::json(database_path('data/countries.json'));
-        $continents = $this->mapContinentsByCode($data['continents']);
+        $regions = $this->mapRegionsByCode($data['regions']);
         $skippedCodes = [];
         $importedCount = 0;
 
-        DB::transaction(function () use ($countries, $population, $gdpPerCapita, $data, $continents, &$skippedCodes, &$importedCount) {
+        DB::transaction(function () use ($countries, $population, $gdpPerCapita, $data, $regions, &$skippedCodes, &$importedCount) {
             foreach ($countries as $row) {
                 $code = $row['iso2Code'];
 
-                if (! isset($continents[$code])) {
+                if (! isset($regions[$code])) {
                     $skippedCodes[] = $code;
 
                     continue;
                 }
 
                 $region = Region::query()->firstOrCreate(
-                    ['slug' => Str::slug($continents[$code])],
-                    ['name' => $continents[$code]],
+                    ['slug' => Str::slug($regions[$code])],
+                    ['name' => $regions[$code]],
                 );
                 $country = $this->countryHydrator->hydrate(
                     Country::query()->firstOrNew(['iso2_code' => $code]),
@@ -58,14 +58,14 @@ class ImportCountriesSupervisor
         return ['importedCount' => $importedCount, 'skippedCodes' => $skippedCodes];
     }
 
-    private function mapContinentsByCode(array $continents): array
+    private function mapRegionsByCode(array $regions): array
     {
-        $continentsByCode = [];
+        $regionsByCode = [];
 
-        foreach ($continents as $continent => $codes) {
-            $continentsByCode += array_fill_keys($codes, $continent);
+        foreach ($regions as $region => $codes) {
+            $regionsByCode += array_fill_keys($codes, $region);
         }
 
-        return $continentsByCode;
+        return $regionsByCode;
     }
 }

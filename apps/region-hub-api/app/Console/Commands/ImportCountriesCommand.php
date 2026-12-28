@@ -27,7 +27,7 @@ class ImportCountriesCommand extends Command
         $this->info("Imported {$result['importedCount']} countries");
 
         if ($result['skippedCodes'] !== []) {
-            $this->warn('No continent for: '.implode(', ', $result['skippedCodes']));
+            $this->warn('No region for: '.implode(', ', $result['skippedCodes']));
         }
 
         return self::SUCCESS;
