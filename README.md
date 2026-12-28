@@ -21,7 +21,7 @@ apps/
   region-hub-web/       Angular app, served under /region-intelligence
   region-hub-api/       API, served under /region-intelligence/api
 packages/
-  typescript-config/    @repo/typescript-config — base / nextjs / react-library / angular / node presets
+  typescript-config/    @repo/typescript-config — base / nextjs / react-library / angular presets
   eslint-config/        @repo/eslint-config — flat-config presets (base / next / react-internal)
   tokens/               @repo/tokens — design tokens: Tailwind v4 theme as CSS vars, fonts
   types/                @repo/types — shared domain + API contract types
@@ -51,8 +51,9 @@ pnpm dev          # runs all apps
 | `region-hub-api` | http://localhost:3001/api                  |
 
 The portfolio proxies `/region-intelligence` to the Angular app and
-`/region-intelligence/api` to the API. Override the targets with the variables
-in `.env.example`.
+`/region-intelligence/api` to the API. To override the targets, set
+`REGION_INTELLIGENCE_WEB_URL` and `REGION_INTELLIGENCE_API_URL` in
+`apps/web/.env.local` or in the host's settings. `.env.example` lists them.
 
 ## Scripts (run from the repo root)
 

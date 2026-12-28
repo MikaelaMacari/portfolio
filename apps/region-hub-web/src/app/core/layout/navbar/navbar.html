@@ -5,6 +5,7 @@
   <div class="mx-auto flex h-15 max-w-[1100px] items-center gap-2.5 px-6">
     <a
       routerLink="/"
+      (click)="closeMenu()"
       class="flex shrink-0 items-center gap-2 font-display text-[.95rem] font-semibold"
     >
       <span class="size-[7px] rounded-full bg-amber" aria-hidden="true"></span>
@@ -15,7 +16,7 @@
       #nav
       id="siteNav"
       aria-label="Main"
-      [attr.data-open]="menuOpen()"
+      [attr.data-open]="isMenuOpen()"
       class="ml-3.5 flex items-center gap-1 font-mono text-[.78rem] max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:m-0 max-lg:flex-col max-lg:items-stretch max-lg:gap-0.5 max-lg:border-b max-lg:border-line-strong max-lg:bg-ink max-lg:px-6 max-lg:pt-2.5 max-lg:pb-3.5 max-lg:text-[.9rem] max-lg:shadow-menu max-lg:data-[open=false]:hidden"
     >
       @for (link of links; track link.path) {
@@ -23,6 +24,7 @@
         [routerLink]="link.path"
         routerLinkActive
         ariaCurrentWhenActive="page"
+        (click)="closeMenu()"
         class="rounded-md px-3 py-2 whitespace-nowrap text-muted transition-colors duration-150 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal aria-[current=page]:bg-ink-3 aria-[current=page]:text-paper max-lg:rounded-lg max-lg:py-3.5"
         >{{ link.label }}</a
       >
@@ -36,11 +38,11 @@
       type="button"
       aria-label="Menu"
       aria-controls="siteNav"
-      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-expanded]="isMenuOpen()"
       class="hidden size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line-strong text-[1.1rem] leading-none text-paper hover:border-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal max-lg:inline-flex"
       (click)="toggleMenu()"
     >
-      {{ menuOpen() ? "✕" : "☰" }}
+      {{ isMenuOpen() ? "✕" : "☰" }}
     </button>
   </div>
 </header>

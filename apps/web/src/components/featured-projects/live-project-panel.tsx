@@ -1,14 +1,13 @@
 import { getTranslations } from "next-intl/server";
 
-import type { Project } from "./projects.data";
+import type { LiveProject } from "./projects.data";
 
 type LiveProjectPanelProps = {
-  project: Project;
+  project: LiveProject;
 };
 
 export async function LiveProjectPanel({ project }: LiveProjectPanelProps) {
   const t = await getTranslations("FeaturedProjects");
-  const isExternal = /^https?:\/\//.test(project.liveUrl);
 
   return (
     <div className="rounded-[10px] border border-paper/18 bg-ink-2 px-8 py-12">
@@ -24,7 +23,8 @@ export async function LiveProjectPanel({ project }: LiveProjectPanelProps) {
       <div className="flex flex-wrap gap-3">
         <a
           href={project.liveUrl}
-          {...(isExternal && { target: "_blank", rel: "noopener noreferrer" })}
+          target="_blank"
+          rel="noopener noreferrer"
           className="border-b border-transparent font-mono text-[0.76rem] text-amber hover:border-amber"
         >
           {t("cta.live")}

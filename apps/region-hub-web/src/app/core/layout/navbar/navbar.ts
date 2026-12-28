@@ -43,7 +43,7 @@ export class Navbar {
     viewChild.required<ElementRef<HTMLButtonElement>>("toggle");
 
   protected readonly isDesktop = injectIsDesktop();
-  protected readonly menuOpen = linkedSignal({
+  protected readonly isMenuOpen = linkedSignal({
     source: this.isDesktop,
     computation: () => false,
   });
@@ -61,36 +61,40 @@ export class Navbar {
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.menuOpen.set(false));
+      .subscribe(() => this.isMenuOpen.set(false));
   }
 
   protected toggleMenu(): void {
-    if (this.menuOpen()) {
-      this.menuOpen.set(false);
+    if (this.isMenuOpen()) {
+      this.isMenuOpen.set(false);
       return;
     }
 
-    this.menuOpen.set(true);
+    this.isMenuOpen.set(true);
     afterNextRender(
       () => this.nav().nativeElement.querySelector("a")?.focus(),
       { injector: this.injector },
     );
   }
 
+  protected closeMenu(): void {
+    this.isMenuOpen.set(false);
+  }
+
   protected onEscape(): void {
-    if (!this.menuOpen()) {
+    if (!this.isMenuOpen()) {
       return;
     }
-    this.menuOpen.set(false);
+    this.isMenuOpen.set(false);
     this.toggle().nativeElement.focus();
   }
 
   protected onDocumentClick(event: MouseEvent): void {
     if (
-      this.menuOpen() &&
+      this.isMenuOpen() &&
       !this.bar().nativeElement.contains(event.target as Node)
     ) {
-      this.menuOpen.set(false);
+      this.isMenuOpen.set(false);
     }
   }
 }

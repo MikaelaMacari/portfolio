@@ -64,4 +64,32 @@ describe("App", () => {
 
     expect(current?.textContent?.trim()).toBe("Organizations");
   });
+
+  it("closes the menu when the link of the current page is clicked", async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl("/news");
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const toggle = el.querySelector<HTMLButtonElement>(
+      "button[aria-label=Menu]",
+    )!;
+
+    toggle.click();
+    await fixture.whenStable();
+    el.querySelector<HTMLAnchorElement>('#siteNav a[href="/news"]')!.click();
+    await fixture.whenStable();
+
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("gives each page its own title", async () => {
+    const router = TestBed.inject(Router);
+    TestBed.createComponent(App);
+
+    await router.navigateByUrl("/tenders");
+    expect(document.title).toBe("Fundings · Region Intelligence");
+
+    await router.navigateByUrl("/countries/moldova");
+    expect(document.title).toBe("Countries · Region Intelligence");
+  });
 });

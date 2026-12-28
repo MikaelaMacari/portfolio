@@ -2,13 +2,13 @@
 <h1 class="title">Regional data hub</h1>
 <p class="sub">Tenders, grants, organizations and news — coming online.</p>
 
-<div class="status-card">
+<div class="status-card" role="status">
   <span class="label">API</span>
   @if (apiStatus.isLoading()) {
-    <span class="value">connecting…</span>
+  <span>connecting…</span>
   } @else if (apiStatus.error()) {
-    <span class="value error">unreachable</span>
+  <span class="error">unreachable</span>
   } @else {
-    <span class="value ok">online</span>
+  <span class="ok">online</span>
   }
 </div>

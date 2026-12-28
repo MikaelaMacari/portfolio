@@ -20,20 +20,31 @@ export const routes: Routes = [
     children: [
       {
         path: "",
+        title: "Region Intelligence",
         loadComponent: () => import("./home/home").then((m) => m.Home),
       },
       {
         path: "countries",
+        title: "Countries · Region Intelligence",
         loadComponent: countries,
         children: [{ path: ":slug", children: [] }],
       },
       {
         path: "organizations",
+        title: "Organizations · Region Intelligence",
         loadComponent: organizations,
         children: [{ path: ":id", children: [] }],
       },
-      { path: "tenders", loadComponent: tenders },
-      { path: "news", loadComponent: news },
+      {
+        path: "tenders",
+        title: "Fundings · Region Intelligence",
+        loadComponent: tenders,
+      },
+      {
+        path: "news",
+        title: "News · Region Intelligence",
+        loadComponent: news,
+      },
     ],
   },
   { path: "**", redirectTo: "" },

@@ -7,7 +7,6 @@
     "angular.json",
     "base.json",
     "nextjs.json",
-    "node.json",
     "react-library.json"
   ]
 }

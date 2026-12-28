@@ -29,16 +29,16 @@
       "pharmzenith": "Pharmzenith",
       "regionIntelligence": "Region Intelligence Platform"
     },
+    "wip": {
+      "pill": "Work in progress",
+      "text": "In development — check back soon."
+    },
     "cta": {
       "live": "Live demo →"
     },
     "pharmzenith": {
       "title": "Pharmzenith",
       "description": "A self-built landing page for an inventory-management SaaS product, designed and shipped end-to-end and live in production."
-    },
-    "regionIntelligence": {
-      "title": "Region Intelligence Platform",
-      "description": "A regional data hub for tenders, grants, organizations and news — an Angular frontend on a NestJS, Prisma and PostgreSQL API, running with sample data."
     }
   },
   "About": {
