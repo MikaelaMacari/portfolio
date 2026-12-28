@@ -9,5 +9,7 @@ import { API_BASE_URL } from "@/app/api";
   styleUrl: "./home.css",
 })
 export class Home {
-  protected readonly apiStatus = httpResource.text(() => API_BASE_URL);
+  protected readonly apiStatus = httpResource.text(
+    () => `${API_BASE_URL}/health`,
+  );
 }

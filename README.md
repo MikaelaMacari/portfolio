@@ -9,7 +9,7 @@ Mihaela Macari — frontend developer portfolio, built as a Turborepo monorepo.
 - **Turborepo** + **pnpm** workspaces (pnpm catalog for shared versions)
 - **Next.js 16** (App Router) — `apps/web`, the portfolio site
 - **Angular 22** — `apps/region-hub-web`, the Region Intelligence Platform UI
-- **NestJS 12** — `apps/region-hub-api`, the platform API scaffold, to be replaced by Laravel
+- **Laravel 13** (PHP, Pest, Pint) — `apps/region-hub-api`, the platform API
 - **Tailwind CSS v4** driven by shared design tokens
 - **TypeScript 6.0**, **ESLint 9** (flat config), **Prettier**
 
@@ -29,8 +29,15 @@ packages/
 
 ## Getting started
 
+Requires Node, pnpm, PHP 8.4+ and Composer.
+
 ```bash
 pnpm install
+cd apps/region-hub-api
+composer install
+cp .env.example .env
+php artisan key:generate
+cd ../..
 pnpm dev          # runs all apps
 ```
 
@@ -46,11 +53,11 @@ in `.env.example`.
 
 ## Scripts (run from the repo root)
 
-| Command           | Description                         |
-| ----------------- | ----------------------------------- |
-| `pnpm dev`        | Run all apps in dev mode            |
-| `pnpm build`      | Build everything through Turborepo  |
-| `pnpm lint`       | ESLint across the workspace         |
-| `pnpm type-check` | `tsc --noEmit` across the workspace |
-| `pnpm test`       | Run package test suites             |
-| `pnpm format`     | Prettier write                      |
+| Command           | Description                           |
+| ----------------- | ------------------------------------- |
+| `pnpm dev`        | Run all apps in dev mode              |
+| `pnpm build`      | Build everything through Turborepo    |
+| `pnpm lint`       | ESLint across the workspace           |
+| `pnpm type-check` | `tsc --noEmit` across the TS packages |
+| `pnpm test`       | Run package test suites               |
+| `pnpm format`     | Prettier write                        |
