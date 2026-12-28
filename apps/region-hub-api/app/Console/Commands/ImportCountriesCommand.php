@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Actions\ImportCountries;
+use App\Supervisors\ImportCountriesSupervisor;
 use Illuminate\Console\Command;
 use Illuminate\Http\Client\HttpClientException;
 use RuntimeException;
@@ -13,10 +13,10 @@ class ImportCountriesCommand extends Command
 
     protected $description = 'Import countries from the World Bank';
 
-    public function handle(ImportCountries $importCountries): int
+    public function handle(ImportCountriesSupervisor $importCountriesSupervisor): int
     {
         try {
-            $result = $importCountries->handle();
+            $result = $importCountriesSupervisor->handle();
         } catch (HttpClientException|RuntimeException $exception) {
             report($exception);
             $this->error("Import failed: {$exception->getMessage()}");

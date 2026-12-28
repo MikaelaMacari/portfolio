@@ -65,6 +65,14 @@ it('imports countries with their continent and figures', function () {
         ->and(Country::query()->where('iso2_code', 'EG')->sole()->name)->toBe('Egypt');
 });
 
+it('stores no income level for an unclassified country', function () {
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya', income: 'Not classified')]);
+
+    $this->artisan('countries:import')->assertSuccessful();
+
+    expect(Country::query()->sole()->income_level)->toBeNull();
+});
+
 it('skips group entries and reports countries without a continent', function () {
     fakeWorldBank([
         worldBankCountry('KE', 'KEN', 'Kenya'),

@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Actions;
+namespace App\Supervisors;
 
+use App\Hydrators\CountryHydrator;
 use App\Models\Country;
 use App\Models\Region;
 use App\Services\WorldBank\WorldBankClient;
@@ -9,9 +10,12 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
-class ImportCountries
+class ImportCountriesSupervisor
 {
-    public function __construct(private readonly WorldBankClient $worldBank) {}
+    public function __construct(
+        private readonly WorldBankClient $worldBank,
+        private readonly CountryHydrator $countryHydrator,
+    ) {}
 
     public function handle(): array
     {
@@ -33,23 +37,20 @@ class ImportCountries
                     continue;
                 }
 
-                $name = $data['names'][$code] ?? $row['name'];
                 $region = Region::query()->firstOrCreate(
                     ['slug' => Str::slug($continents[$code])],
                     ['name' => $continents[$code]],
                 );
-
-                Country::query()->updateOrCreate(['iso2_code' => $code], [
-                    'region_id' => $region->id,
-                    'iso3_code' => $row['id'],
-                    'slug' => Str::slug($name),
-                    'name' => $name,
-                    'capital_city' => $row['capitalCity'] ?: null,
-                    'income_level' => $row['incomeLevel']['value'] === 'Not classified' ? null : $row['incomeLevel']['value'],
-                    'population' => $population[$row['id']] ?? null,
-                    'gdp_per_capita' => isset($gdpPerCapita[$row['id']]) ? round($gdpPerCapita[$row['id']], 2) : null,
-                    'is_popular' => in_array($code, $data['popular'], true),
-                ]);
+                $country = $this->countryHydrator->hydrate(
+                    Country::query()->firstOrNew(['iso2_code' => $code]),
+                    $row,
+                    name: $data['names'][$code] ?? $row['name'],
+                    population: $population[$row['id']] ?? null,
+                    gdpPerCapita: $gdpPerCapita[$row['id']] ?? null,
+                    isPopular: in_array($code, $data['popular'], true),
+                );
+                $country->region()->associate($region);
+                $country->save();
                 $importedCount++;
             }
         });
