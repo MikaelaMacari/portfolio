@@ -29,7 +29,9 @@ packages/
 
 ## Getting started
 
-Requires Node, pnpm, PHP 8.4+ and Composer.
+Requires Node, pnpm, PHP 8.4+, Composer and PostgreSQL. Create the databases
+`region_hub` and `region_hub_test`, and set `DB_PASSWORD` in
+`apps/region-hub-api/.env` before migrating.
 
 ```bash
 pnpm install
@@ -37,6 +39,7 @@ cd apps/region-hub-api
 composer install
 cp .env.example .env
 php artisan key:generate
+php artisan migrate
 cd ../..
 pnpm dev          # runs all apps
 ```
