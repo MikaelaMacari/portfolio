@@ -1,8 +1,9 @@
 <header
-  #bar
-  class="sticky top-0 z-10 border-b border-line bg-ink/94 backdrop-blur-[10px]"
+  class="group/header sticky top-0 z-10 border-b border-line bg-ink/94 backdrop-blur-[10px] [anchor-name:--site-header]"
 >
-  <div class="mx-auto flex h-15 max-w-[1100px] items-center gap-2.5 px-6">
+  <div
+    class="mx-auto flex h-15 max-w-[1100px] items-center gap-2.5 px-6 max-md:h-auto max-md:flex-wrap max-md:px-4 max-md:py-2"
+  >
     <a
       routerLink="/"
       (click)="closeMenu()"
@@ -13,17 +14,18 @@
     </a>
 
     <nav
-      #nav
+      #navElement
       id="siteNav"
       aria-label="Main"
-      [attr.data-open]="isMenuOpen()"
-      class="ml-3.5 flex items-center gap-1 font-mono text-[.78rem] max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:m-0 max-lg:flex-col max-lg:items-stretch max-lg:gap-0.5 max-lg:border-b max-lg:border-line-strong max-lg:bg-ink max-lg:px-6 max-lg:pt-2.5 max-lg:pb-3.5 max-lg:text-[.9rem] max-lg:shadow-menu max-lg:data-[open=false]:hidden"
+      [attr.popover]="isDesktop() ? null : 'auto'"
+      class="ml-3.5 items-center gap-1 font-mono text-[.78rem] lg:flex max-lg:fixed max-lg:inset-x-0 max-lg:top-[anchor(bottom)] max-lg:bottom-auto max-lg:m-0 max-lg:w-full max-lg:flex-col max-lg:items-stretch max-lg:gap-0.5 max-lg:border-b max-lg:border-line-strong max-lg:bg-ink max-lg:px-6 max-lg:pt-2.5 max-lg:pb-3.5 max-lg:text-[.9rem] max-lg:text-paper max-lg:shadow-menu max-lg:[position-anchor:--site-header] max-lg:[&:popover-open]:flex"
     >
       @for (link of links; track link.path) {
       <a
         [routerLink]="link.path"
         routerLinkActive
         ariaCurrentWhenActive="page"
+        [attr.autofocus]="$first && !isDesktop() ? '' : null"
         (click)="closeMenu()"
         class="rounded-md px-3 py-2 whitespace-nowrap text-muted transition-colors duration-150 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal aria-[current=page]:bg-ink-3 aria-[current=page]:text-paper max-lg:rounded-lg max-lg:py-3.5"
         >{{ link.label }}</a
@@ -34,15 +36,17 @@
     <rh-global-search />
 
     <button
-      #toggle
       type="button"
       aria-label="Menu"
-      aria-controls="siteNav"
-      [attr.aria-expanded]="isMenuOpen()"
-      class="hidden size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line-strong text-[1.1rem] leading-none text-paper hover:border-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal max-lg:inline-flex"
-      (click)="toggleMenu()"
+      popovertarget="siteNav"
+      class="hidden size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line-strong text-paper hover:border-teal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal max-lg:inline-flex max-md:ml-auto"
     >
-      {{ isMenuOpen() ? "✕" : "☰" }}
+      <span class="flex group-has-[:popover-open]/header:hidden">
+        <ng-icon name="lucideMenu" size="20px" aria-hidden="true" />
+      </span>
+      <span class="hidden group-has-[:popover-open]/header:flex">
+        <ng-icon name="lucideX" size="20px" aria-hidden="true" />
+      </span>
     </button>
   </div>
 </header>

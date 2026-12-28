@@ -30,27 +30,18 @@ describe("App", () => {
     ]);
   });
 
-  it("toggles the menu with aria-expanded and focuses the first link", async () => {
+  it("turns the navigation into a popover menu on narrow screens", async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl("/");
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const toggle = el.querySelector<HTMLButtonElement>(
-      "button[aria-label=Menu]",
-    )!;
 
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    toggle.click();
-    await fixture.whenStable();
-
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(document.activeElement).toBe(el.querySelector("#siteNav a"));
-
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-    await fixture.whenStable();
-
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(document.activeElement).toBe(toggle);
+    expect(el.querySelector("#siteNav")?.getAttribute("popover")).toBe("auto");
+    expect(
+      el
+        .querySelector("button[aria-label=Menu]")
+        ?.getAttribute("popovertarget"),
+    ).toBe("siteNav");
   });
 
   it("marks the parent link current on detail routes", async () => {
@@ -70,16 +61,12 @@ describe("App", () => {
     await TestBed.inject(Router).navigateByUrl("/news");
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const toggle = el.querySelector<HTMLButtonElement>(
-      "button[aria-label=Menu]",
-    )!;
+    const hidePopover = vi.fn();
+    el.querySelector<HTMLElement>("#siteNav")!.hidePopover = hidePopover;
 
-    toggle.click();
-    await fixture.whenStable();
     el.querySelector<HTMLAnchorElement>('#siteNav a[href="/news"]')!.click();
-    await fixture.whenStable();
 
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(hidePopover).toHaveBeenCalled();
   });
 
   it("gives each page its own title", async () => {
