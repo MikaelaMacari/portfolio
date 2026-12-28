@@ -1,0 +1,148 @@
+<?php
+
+use App\Models\Country;
+use App\Models\Region;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Sleep;
+
+uses(RefreshDatabase::class);
+
+function worldBankCountry(string $iso2, string $iso3, string $name, string $regionId = 'SSF', string $income = 'Lower middle income'): array
+{
+    return [
+        'id' => $iso3,
+        'iso2Code' => $iso2,
+        'name' => $name,
+        'region' => ['id' => $regionId],
+        'incomeLevel' => ['value' => $income],
+        'capitalCity' => '',
+    ];
+}
+
+function worldBankPage(array $rows): array
+{
+    return [['page' => 1, 'pages' => 1], $rows];
+}
+
+function fakeWorldBank(array $countries, array $population = ['KEN' => 1], array $gdp = ['KEN' => 1]): void
+{
+    $toRows = fn (array $values) => collect($values)
+        ->map(fn ($value, $iso3) => ['countryiso3code' => $iso3, 'value' => $value])
+        ->values()
+        ->all();
+
+    Http::fake([
+        '*/indicator/SP.POP.TOTL*' => Http::response(worldBankPage($toRows($population))),
+        '*/indicator/NY.GDP.PCAP.CD*' => Http::response(worldBankPage($toRows($gdp))),
+        '*/v2/country?*' => Http::response(worldBankPage($countries)),
+    ]);
+}
+
+beforeEach(function () {
+    Http::preventStrayRequests();
+    Sleep::fake();
+});
+
+it('imports countries with their continent and figures', function () {
+    fakeWorldBank(
+        [worldBankCountry('KE', 'KEN', 'Kenya'), worldBankCountry('EG', 'EGY', 'Egypt, Arab Rep.')],
+        ['KEN' => 56432944],
+        ['KEN' => 2206.1349],
+    );
+
+    $this->artisan('countries:import')->assertSuccessful();
+
+    $kenya = Country::query()->where('iso2_code', 'KE')->sole();
+
+    expect($kenya->region->name)->toBe('Africa')
+        ->and($kenya->slug)->toBe('kenya')
+        ->and($kenya->population)->toBe(56432944)
+        ->and($kenya->gdp_per_capita)->toBe('2206.13')
+        ->and($kenya->capital_city)->toBeNull()
+        ->and($kenya->is_popular)->toBeTrue()
+        ->and(Country::query()->where('iso2_code', 'EG')->sole()->name)->toBe('Egypt');
+});
+
+it('skips group entries and reports countries without a continent', function () {
+    fakeWorldBank([
+        worldBankCountry('KE', 'KEN', 'Kenya'),
+        worldBankCountry('1W', 'WLD', 'World', regionId: 'NA'),
+        worldBankCountry('ZZ', 'ZZZ', 'Atlantis'),
+    ]);
+
+    $this->artisan('countries:import')
+        ->expectsOutputToContain('No continent for: ZZ')
+        ->assertSuccessful();
+
+    expect(Country::query()->pluck('iso2_code')->all())->toBe(['KE']);
+});
+
+it('updates existing countries instead of duplicating them', function () {
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya', income: 'Low income')]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    Http::swap(new Factory);
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya', income: 'Upper middle income')]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    expect(Country::query()->sole()->income_level)->toBe('Upper middle income')
+        ->and(Region::query()->count())->toBe(1);
+});
+
+it('changes nothing when World Bank answers with an error message', function () {
+    Http::fake(['*' => Http::response([['message' => [['value' => 'Invalid value']]]])]);
+
+    $this->artisan('countries:import')->assertFailed();
+
+    expect(Country::query()->count())->toBe(0);
+});
+
+it('changes nothing when World Bank is down', function () {
+    Http::fake(['*' => Http::response(status: 500)]);
+
+    $this->artisan('countries:import')
+        ->expectsOutputToContain('Import failed')
+        ->assertFailed();
+
+    expect(Country::query()->count())->toBe(0);
+    Http::assertSentCount(3);
+});
+
+it('does not retry a request that will fail again', function () {
+    Http::fake(['*' => Http::response(status: 404)]);
+
+    $this->artisan('countries:import')->assertFailed();
+
+    Http::assertSentCount(1);
+});
+
+it('changes nothing when World Bank cannot be reached', function () {
+    Http::fake(['*' => Http::failedConnection()]);
+
+    $this->artisan('countries:import')
+        ->expectsOutputToContain('Import failed')
+        ->assertFailed();
+
+    expect(Country::query()->count())->toBe(0);
+});
+
+it('keeps saved figures when an indicator comes back empty', function () {
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['KEN' => 56432944], ['KEN' => 2206.13]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    Http::swap(new Factory);
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], population: [], gdp: []);
+    $this->artisan('countries:import')->assertFailed();
+
+    expect(Country::query()->sole()->population)->toBe(56432944);
+});
+
+it('assigns every listed country to exactly one continent', function () {
+    $data = json_decode(file_get_contents(database_path('data/countries.json')), true);
+    $codes = collect($data['continents'])->flatten();
+
+    expect($codes->duplicates()->all())->toBe([])
+        ->and($codes)->toHaveCount(217);
+});
