@@ -1,0 +1,299 @@
+{
+    "openapi": "3.1.2",
+    "info": {
+        "title": "Region Intelligence API",
+        "version": "0.0.1"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3001/api"
+        }
+    ],
+    "paths": {
+        "/countries": {
+            "get": {
+                "operationId": "country.index",
+                "tags": [
+                    "Country"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `RegionResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/RegionResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/countries/{country}": {
+            "get": {
+                "operationId": "country.show",
+                "tags": [
+                    "Country"
+                ],
+                "parameters": [
+                    {
+                        "name": "country",
+                        "in": "path",
+                        "required": true,
+                        "description": "The country slug",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`CountryResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/CountryResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "operationId": "health",
+                "tags": [
+                    "Health"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "ok"
+                                        },
+                                        "database": {
+                                            "type": "string",
+                                            "const": "ok"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "database"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "error"
+                                        },
+                                        "database": {
+                                            "type": "string",
+                                            "const": "unreachable"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "database"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "CountryResource": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "flagUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "isPopular": {
+                        "type": "boolean"
+                    },
+                    "region": {
+                        "type": "object",
+                        "properties": {
+                            "slug": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "slug",
+                            "name"
+                        ]
+                    },
+                    "capitalCity": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "incomeLevel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "population": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "gdpPerCapita": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "code",
+                    "slug",
+                    "name",
+                    "flagUrl",
+                    "isPopular",
+                    "region",
+                    "capitalCity",
+                    "incomeLevel",
+                    "population",
+                    "gdpPerCapita"
+                ],
+                "title": "CountryResource"
+            },
+            "CountrySummaryResource": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "flagUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "isPopular": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "code",
+                    "slug",
+                    "name",
+                    "flagUrl",
+                    "isPopular"
+                ],
+                "title": "CountrySummaryResource"
+            },
+            "RegionResource": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "countries": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CountrySummaryResource"
+                        }
+                    }
+                },
+                "required": [
+                    "slug",
+                    "name",
+                    "countries"
+                ],
+                "title": "RegionResource"
+            }
+        },
+        "responses": {
+            "ModelNotFoundException": {
+                "description": "Not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

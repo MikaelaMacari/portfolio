@@ -16,7 +16,8 @@
     "test": "turbo run test",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md}\" --cache",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css,md}\" --cache",
-    "prepare": "husky"
+    "prepare": "husky",
+    "generate:types": "pnpm --filter @repo/region-hub-api docs:export && pnpm --filter @repo/types generate"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",
