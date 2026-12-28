@@ -25,6 +25,37 @@
   }
 }
 
+@media (min-width: 48rem) and (min-height: 600px) {
+  rh-default-layout:has([data-fill]) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  rh-default-layout:has([data-fill]) main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+
+  [data-fill] {
+    flex: 1;
+  }
+
+  .scroll-area {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border-bottom: 1px solid var(--color-line-strong);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-edge) transparent;
+  }
+}
+
 @layer base {
   body {
     background: var(--color-ink);

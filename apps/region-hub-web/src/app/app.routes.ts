@@ -1,3 +1,5 @@
+import { COUNTRIES_SEARCH } from "./pages/countries/models/country-search.constants";
+
 import type { Routes } from "@angular/router";
 
 const countries = () =>
@@ -25,9 +27,17 @@ export const routes: Routes = [
       },
       {
         path: "countries",
+        data: { search: COUNTRIES_SEARCH },
         title: "Countries · Region Intelligence",
         loadComponent: countries,
-        children: [{ path: ":slug", children: [] }],
+      },
+      {
+        path: "countries/:slug",
+        title: "Countries · Region Intelligence",
+        loadComponent: () =>
+          import("./pages/countries/country/country").then(
+            (m) => m.CountryPage,
+          ),
       },
       {
         path: "organizations",

@@ -1,0 +1,92 @@
+<rh-table
+  [columns]="columns"
+  [rows]="countries()"
+  [getRowKey]="getCountryCode"
+  [sort]="sort()"
+  [direction]="direction()"
+  (sortChange)="sortChange.emit($event)"
+>
+  <ng-template
+    rhTableCell="name"
+    [rhTableCellRows]="countries()"
+    let-country
+  >
+    <a
+      [routerLink]="['/countries', country.slug]"
+      class="flex min-h-11 items-center gap-3 font-medium text-paper after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-teal"
+    >
+      <rh-country-flag [url]="country.flagUrl" />
+      <span>
+        {{ country.name }}
+        <span class="block text-[.8rem] font-normal text-muted md:hidden">{{
+          getSubtitle(country)
+        }}</span>
+      </span>
+    </a>
+  </ng-template>
+
+  <ng-template
+    rhTableCell="region"
+    [rhTableCellRows]="countries()"
+    let-country
+  >
+    {{ country.region.name }}
+  </ng-template>
+
+  <ng-template
+    rhTableCell="capital"
+    [rhTableCellRows]="countries()"
+    let-country
+  >
+    @if (country.capitalCity) { {{ country.capitalCity }} } @else {
+    <span class="text-muted">No data</span>
+    }
+  </ng-template>
+
+  <ng-template
+    rhTableCell="population"
+    [rhTableCellRows]="countries()"
+    let-country
+  >
+    <span class="max-md:hidden">
+      @if (country.population !== null) {
+      {{ formatNumber(country.population) }}
+      } @else {
+      <span class="text-muted">No data</span>
+      }
+    </span>
+    <span class="md:hidden">
+      @if (sort() === "gdp") { @if (country.gdpPerCapita !== null) { ${{
+        formatNumber(country.gdpPerCapita)
+      }}
+      <span class="block text-xs text-muted">GDP per capita</span>
+      } @else {
+      <span class="text-muted">No data</span>
+      } } @else { @if (country.population !== null) {
+      {{ formatCompactNumber(country.population) }}
+      <span class="block text-xs text-muted">people</span>
+      } @else {
+      <span class="text-muted">No data</span>
+      } }
+    </span>
+  </ng-template>
+
+  <ng-template rhTableCell="gdp" [rhTableCellRows]="countries()" let-country>
+    @if (country.gdpPerCapita !== null) { ${{
+      formatNumber(country.gdpPerCapita)
+    }}
+    } @else {
+    <span class="text-muted">No data</span>
+    }
+  </ng-template>
+
+  <ng-template
+    rhTableCell="income"
+    [rhTableCellRows]="countries()"
+    let-country
+  >
+    @if (country.incomeLevel) { {{ country.incomeLevel }} } @else {
+    <span class="text-muted">No data</span>
+    }
+  </ng-template>
+</rh-table>
