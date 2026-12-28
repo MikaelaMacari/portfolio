@@ -1,0 +1,64 @@
+<p role="status" class="sr-only">{{ label() }}</p>
+
+<div aria-hidden="true">
+  <div class="flex flex-col gap-3 pb-4 md:flex-row md:items-center">
+    <div class="flex min-w-0 flex-1 gap-2 overflow-hidden p-[3px]">
+      @for (chip of chipPlaceholders; track $index) {
+      <span class="flex shrink-0 leading-[0]">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.chip" />
+      </span>
+      }
+    </div>
+    <div class="flex gap-2">
+      <span class="flex leading-[0]">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.button" />
+      </span>
+      <span class="flex leading-[0]">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.button" />
+      </span>
+      <span class="ml-auto flex leading-[0] md:hidden">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.text" />
+      </span>
+    </div>
+  </div>
+
+  @if (view() === viewMode.grid) {
+  <div class="grid grid-cols-2 gap-x-4 gap-y-0.5 md:grid-cols-3 lg:grid-cols-4">
+    @for (item of gridPlaceholders(); track $index) {
+    <div class="flex min-h-12 items-center gap-3 px-2 max-md:gap-2 max-md:px-1">
+      <span class="flex leading-[0]">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.icon" />
+      </span>
+      <span class="flex leading-[0]">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.text" />
+      </span>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="h-11 border-b border-line-strong bg-ink-2 max-md:hidden"></div>
+  @for (item of rowPlaceholders(); track $index) {
+  <div class="flex h-13 items-center gap-3 border-b border-line px-3">
+    <span class="flex leading-[0]">
+      <ngx-skeleton-loader animation="pulse" [theme]="themes.icon" />
+    </span>
+    <div class="flex flex-col gap-1.5">
+      <span class="flex leading-[0]">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.title" />
+      </span>
+      <span class="flex leading-[0] md:hidden">
+        <ngx-skeleton-loader animation="pulse" [theme]="themes.subtitle" />
+      </span>
+    </div>
+    <span class="ml-auto flex leading-[0]">
+      <ngx-skeleton-loader animation="pulse" [theme]="themes.text" />
+    </span>
+    <span class="ml-auto flex leading-[0] max-md:hidden">
+      <ngx-skeleton-loader animation="pulse" [theme]="themes.text" />
+    </span>
+    <span class="ml-auto flex leading-[0] max-md:hidden">
+      <ngx-skeleton-loader animation="pulse" [theme]="themes.text" />
+    </span>
+  </div>
+  } }
+</div>

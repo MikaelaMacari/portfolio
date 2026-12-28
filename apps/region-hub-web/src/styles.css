@@ -1,5 +1,30 @@
 @import "@repo/tokens/theme.css";
 
+@property --scroll-fade-end {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #000;
+}
+
+@keyframes scroll-fade {
+  0%,
+  95% {
+    --scroll-fade-end: transparent;
+  }
+
+  100% {
+    --scroll-fade-end: #000;
+  }
+}
+
+@layer components {
+  .scroll-fade {
+    mask-image: linear-gradient(90deg, #000 88%, var(--scroll-fade-end));
+    animation: scroll-fade linear;
+    animation-timeline: scroll(self inline);
+  }
+}
+
 @layer base {
   body {
     background: var(--color-ink);
@@ -13,5 +38,11 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ngx-skeleton-loader .skeleton-loader {
+    animation: none;
   }
 }
