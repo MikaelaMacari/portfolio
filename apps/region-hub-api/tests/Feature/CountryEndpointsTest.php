@@ -6,23 +6,25 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('lists countries grouped by region in alphabetical order', function () {
-    $europe = Region::factory()->create(['name' => 'Europe', 'slug' => 'europe']);
+it('lists every country in alphabetical order with its region and figures', function () {
     $africa = Region::factory()->create(['name' => 'Africa', 'slug' => 'africa']);
-    Country::factory()->for($europe)->create(['name' => 'Moldova', 'slug' => 'moldova', 'iso2_code' => 'MD']);
-    Country::factory()->for($africa)->create(['name' => 'Kenya', 'slug' => 'kenya', 'iso2_code' => 'KE', 'is_popular' => true]);
+    Country::factory()->for($africa)->create(['name' => 'Kenya', 'slug' => 'kenya', 'iso2_code' => 'KE', 'is_popular' => true, 'population' => 57532493]);
     Country::factory()->for($africa)->create(['name' => 'Chad', 'slug' => 'chad', 'iso2_code' => 'TD']);
 
     $this->getJson('/api/countries')
         ->assertOk()
-        ->assertJsonPath('data.*.name', ['Africa', 'Europe'])
-        ->assertJsonPath('data.0.countries.*.name', ['Chad', 'Kenya'])
-        ->assertJsonPath('data.0.countries.1', [
+        ->assertJsonPath('data.*.name', ['Chad', 'Kenya'])
+        ->assertJsonPath('data.1', [
             'code' => 'KE',
             'slug' => 'kenya',
             'name' => 'Kenya',
             'flagUrl' => 'https://flagcdn.com/ke.svg',
             'isPopular' => true,
+            'region' => ['slug' => 'africa', 'name' => 'Africa'],
+            'capitalCity' => null,
+            'incomeLevel' => null,
+            'population' => 57532493,
+            'gdpPerCapita' => null,
         ]);
 });
 

@@ -72,20 +72,6 @@ export interface components {
             population: number | null;
             gdpPerCapita: number | null;
         };
-        /** CountrySummaryResource */
-        CountrySummaryResource: {
-            code: string;
-            slug: string;
-            name: string;
-            flagUrl: string | null;
-            isPopular: boolean;
-        };
-        /** RegionResource */
-        RegionResource: {
-            slug: string;
-            name: string;
-            countries: components["schemas"]["CountrySummaryResource"][];
-        };
     };
     responses: {
         /** @description Not found */
@@ -117,14 +103,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Array of `RegionResource` */
+            /** @description Array of `CountryResource` */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": {
-                        data: components["schemas"]["RegionResource"][];
+                        data: components["schemas"]["CountryResource"][];
                     };
                 };
             };

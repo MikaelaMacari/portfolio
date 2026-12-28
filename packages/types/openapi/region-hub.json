@@ -18,7 +18,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Array of `RegionResource`",
+                        "description": "Array of `CountryResource`",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -27,7 +27,7 @@
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/components/schemas/RegionResource"
+                                                "$ref": "#/components/schemas/CountryResource"
                                             }
                                         }
                                     },
@@ -218,60 +218,6 @@
                     "gdpPerCapita"
                 ],
                 "title": "CountryResource"
-            },
-            "CountrySummaryResource": {
-                "type": "object",
-                "properties": {
-                    "code": {
-                        "type": "string"
-                    },
-                    "slug": {
-                        "type": "string"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "flagUrl": {
-                        "type": [
-                            "string",
-                            "null"
-                        ]
-                    },
-                    "isPopular": {
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "code",
-                    "slug",
-                    "name",
-                    "flagUrl",
-                    "isPopular"
-                ],
-                "title": "CountrySummaryResource"
-            },
-            "RegionResource": {
-                "type": "object",
-                "properties": {
-                    "slug": {
-                        "type": "string"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "countries": {
-                        "type": "array",
-                        "items": {
-                            "$ref": "#/components/schemas/CountrySummaryResource"
-                        }
-                    }
-                },
-                "required": [
-                    "slug",
-                    "name",
-                    "countries"
-                ],
-                "title": "RegionResource"
             }
         },
         "responses": {

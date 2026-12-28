@@ -3,21 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\CountryResource;
-use App\Http\Resources\RegionResource;
 use App\Models\Country;
-use App\Models\Region;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CountryController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        $regions = Region::query()
-            ->with(['countries' => fn ($query) => $query->orderBy('name')])
-            ->orderBy('name')
-            ->get();
+        $countries = Country::query()->with('region')->orderBy('name')->get();
 
-        return RegionResource::collection($regions);
+        return CountryResource::collection($countries);
     }
 
     public function show(Country $country): CountryResource
