@@ -8,6 +8,8 @@ import {
 } from "@/app/shared/models/list-skeleton.constants";
 import { VIEW_MODE } from "@/app/shared/models/view.constants";
 
+import { createPlaceholderKeys } from "./placeholder-keys";
+
 import type { ViewMode } from "@/app/shared/models/view.model";
 
 @Component({
@@ -23,13 +25,12 @@ export class ListSkeleton {
 
   protected readonly viewMode = VIEW_MODE;
   protected readonly themes = SKELETON_THEMES;
-  protected readonly chipPlaceholders = Array.from({
-    length: SKELETON_CHIP_COUNT,
-  });
+  protected readonly chipPlaceholders =
+    createPlaceholderKeys(SKELETON_CHIP_COUNT);
   protected readonly rowPlaceholders = computed(() =>
-    Array.from({ length: this.rowCount() }),
+    createPlaceholderKeys(this.rowCount()),
   );
   protected readonly gridPlaceholders = computed(() =>
-    Array.from({ length: this.rowCount() * SKELETON_GRID_ITEMS_PER_ROW }),
+    createPlaceholderKeys(this.rowCount() * SKELETON_GRID_ITEMS_PER_ROW),
   );
 }

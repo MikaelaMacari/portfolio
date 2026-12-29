@@ -27,15 +27,15 @@
   >
     <ng-icon name="lucideChevronLeft" size="18px" aria-hidden="true" class="align-middle"></ng-icon>
   </button>
-  @for (value of pageNumbers(); track $index) { @if (value) {
+  @for (item of pageItems(); track item.key) { @if (item.page) {
   <button
     type="button"
     class="h-11 min-w-11 cursor-pointer rounded-lg text-paper-dim hover:bg-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal aria-[current=page]:bg-paper aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:hidden"
-    [attr.aria-label]="'Page ' + value"
-    [attr.aria-current]="value === currentPage() ? 'page' : null"
-    (click)="currentPageChange.emit(value)"
+    [attr.aria-label]="'Page ' + item.page"
+    [attr.aria-current]="item.page === currentPage() ? 'page' : null"
+    (click)="currentPageChange.emit(item.page)"
   >
-    {{ value }}
+    {{ item.page }}
   </button>
   } @else {
   <span class="px-1.5 max-md:hidden">…</span>

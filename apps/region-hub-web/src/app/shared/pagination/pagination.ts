@@ -5,6 +5,8 @@ import { lucideChevronLeft, lucideChevronRight } from "@ng-icons/lucide";
 import { PAGE_GAP } from "@/app/shared/models/pagination.constants";
 import { ToggleGroup } from "@/app/shared/toggle-group/toggle-group";
 
+import type { PageItem } from "@/app/shared/models/pagination.model";
+
 export function getVisiblePages(page: number, pageCount: number): number[] {
   const pages = [...new Set([1, page - 1, page, page + 1, pageCount])]
     .filter((value) => value >= 1 && value <= pageCount)
@@ -46,7 +48,15 @@ export class Pagination {
   protected readonly lastItemNumber = computed(() =>
     Math.min(this.currentPage() * this.itemsPerPage(), this.itemCount()),
   );
-  protected readonly pageNumbers = computed(() =>
-    getVisiblePages(this.currentPage(), this.pageCount()),
+  protected readonly pageItems = computed<PageItem[]>(() =>
+    getVisiblePages(this.currentPage(), this.pageCount()).map(
+      (page, position, pages) => ({
+        page,
+        key:
+          page === PAGE_GAP
+            ? `gap-before-${pages[position + 1]}`
+            : `page-${page}`,
+      }),
+    ),
   );
 }
