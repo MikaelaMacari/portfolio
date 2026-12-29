@@ -1,14 +1,117 @@
-<p class="eyebrow">Region Intelligence</p>
-<h1 class="title">Regional data hub</h1>
-<p class="sub">Tenders, grants, organizations and news — coming online.</p>
+<div class="mx-auto max-w-160 pt-[clamp(1.25rem,8vh,5.75rem)] text-center">
+  <h1 class="text-[clamp(2.125rem,6vw,3.375rem)] leading-tight tracking-tight">
+    Region Hub
+  </h1>
+  <p class="mx-auto mt-3 mb-9 max-w-[46ch] text-[1.05rem] text-balance text-muted">
+    Your intelligence layer for country&#8209;level funding, partners and
+    opportunities.
+  </p>
 
-<div class="status-card" role="status">
-  <span class="label">API</span>
-  @if (apiStatus.isLoading()) {
-  <span>connecting…</span>
-  } @else if (apiStatus.error()) {
-  <span class="error">unreachable</span>
+  <rh-search-combobox
+    [label]="searchLabel"
+    [placeholder]="searchPlaceholder"
+    [options]="suggestions()"
+    [matchCount]="matchCount()"
+    [getOptionKey]="getSuggestionKey"
+    [message]="searchMessage()"
+    [(searchText)]="searchText"
+    (optionSelected)="openCountry($event)"
+    (allMatchesSelected)="openAllMatches()"
+  >
+    <ng-template [rhComboboxOption]="suggestions()" let-suggestion>
+      <rh-country-flag [url]="suggestion.country.flagUrl" />
+      <span
+        >{{ suggestion.nameParts.before
+        }}<mark class="bg-transparent text-amber">{{
+          suggestion.nameParts.match
+        }}</mark
+        >{{ suggestion.nameParts.after }}</span
+      >
+      @if (suggestion.isCapitalMatch) {
+      <span class="ml-auto text-xs whitespace-nowrap text-muted in-aria-selected:text-paper-dim"
+        >Capital: {{ suggestion.country.capitalCity }}</span
+      >
+      } @else {
+      <span class="ml-auto text-[.8rem] whitespace-nowrap text-muted in-aria-selected:text-paper-dim max-md:hidden">{{
+        suggestion.country.region.name
+      }}</span>
+      }
+    </ng-template>
+  </rh-search-combobox>
+
+  @if (store.status() === "error") {
+  <p role="alert" class="mt-6 text-paper-dim">
+    {{ loadErrorMessage }}
+    <button
+      type="button"
+      class="ml-2 min-h-11 cursor-pointer text-teal underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-teal"
+      (click)="store.loadCountries()"
+    >
+      Try again
+    </button>
+  </p>
   } @else {
-  <span class="ok">online</span>
+  <div class="mt-6 flex flex-col items-center gap-2 md:flex-row md:justify-center">
+    <h2 class="font-body text-base font-normal text-muted">Popular</h2>
+    @if (store.status() === "loaded") {
+    <ul
+      class="scroll-fade flex w-full min-w-0 justify-center-safe gap-2 overflow-x-auto p-[3px] [scrollbar-width:none] md:w-auto"
+    >
+      @for (country of popularCountries(); track country.code) {
+      <li class="shrink-0">
+        <a
+          [routerLink]="[countriesPath, country.slug]"
+          class="flex min-h-11 items-center gap-2.5 rounded-full border border-line-strong pr-4 pl-3 text-paper-dim hover:bg-ink-2 hover:text-paper focus-visible:outline-2 focus-visible:outline-teal"
+        >
+          <rh-country-flag [url]="country.flagUrl" />
+          {{ country.name }}
+        </a>
+      </li>
+      }
+    </ul>
+    } @else {
+    <div role="status" class="flex max-w-full gap-2 overflow-hidden" [attr.aria-label]="loadingMessage">
+      @for (chip of skeletonChips; track chip) {
+      <span class="flex leading-[0]" aria-hidden="true">
+        <ngx-skeleton-loader animation="pulse" [theme]="chipTheme" />
+      </span>
+      }
+    </div>
+    }
+  </div>
   }
+
+  <a
+    [routerLink]="countriesPath"
+    class="group mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-teal focus-visible:outline-2 focus-visible:outline-teal"
+  >
+    Browse all countries
+    <span
+      class="flex transition-transform duration-150 group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
+    >
+      <ng-icon name="lucideArrowRight" size="18px" aria-hidden="true" />
+    </span>
+  </a>
 </div>
+
+@if (store.status() === "loaded") {
+<section class="mx-auto mt-12 max-w-[900px]" aria-labelledby="regionsTitle">
+  <h2 id="regionsTitle" class="mb-3 text-xl">Browse by region</h2>
+  <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+    @for (region of regions(); track region.slug) {
+    <li>
+      <a
+        [routerLink]="countriesPath"
+        [queryParams]="{ region: region.slug }"
+        class="flex min-h-19 flex-col justify-center rounded-[10px] border border-line-strong px-4 py-3 font-medium transition-colors duration-150 hover:border-teal hover:bg-ink-2 focus-visible:outline-2 focus-visible:outline-teal motion-reduce:transition-none"
+      >
+        {{ region.name }}
+        <small class="text-[.8rem] font-normal text-muted tabular-nums"
+          >{{ region.count }} countries</small
+        >
+      </a>
+    </li>
+    }
+  </ul>
+</section>
+}

@@ -1,3 +1,4 @@
+import { SEARCH_BAR_HIDDEN_DATA_KEY } from "./core/layout/models/search.constants";
 import { COUNTRIES_SEARCH } from "./pages/countries/models/country-search.constants";
 
 import type { Routes } from "@angular/router";
@@ -23,6 +24,7 @@ export const routes: Routes = [
       {
         path: "",
         title: "Region Intelligence",
+        data: { [SEARCH_BAR_HIDDEN_DATA_KEY]: true },
         loadComponent: () => import("./home/home").then((m) => m.Home),
       },
       {

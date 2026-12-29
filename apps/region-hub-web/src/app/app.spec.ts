@@ -69,6 +69,21 @@ describe("App", () => {
     expect(hidePopover).toHaveBeenCalled();
   });
 
+  it("leaves the header search out of the home page only", async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const header = () =>
+      fixture.nativeElement.querySelector("header") as Element;
+
+    await router.navigateByUrl("/");
+    await fixture.whenStable();
+    expect(header().querySelector("input")).toBeNull();
+
+    await router.navigateByUrl("/countries");
+    await fixture.whenStable();
+    expect(header().querySelector("input")).not.toBeNull();
+  });
+
   it("gives each page its own title", async () => {
     const router = TestBed.inject(Router);
     TestBed.createComponent(App);

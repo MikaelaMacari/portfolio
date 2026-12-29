@@ -12,7 +12,10 @@ import { NgIcon, provideIcons } from "@ng-icons/core";
 import { lucideSearch, lucideX } from "@ng-icons/lucide";
 import { filter, map } from "rxjs";
 
-import { DEFAULT_SEARCH } from "@/app/core/layout/models/search.constants";
+import {
+  DEFAULT_SEARCH,
+  SEARCH_BAR_HIDDEN_DATA_KEY,
+} from "@/app/core/layout/models/search.constants";
 
 import type { SearchConfig } from "@/app/core/layout/models/search.model";
 
@@ -22,6 +25,8 @@ import type { SearchConfig } from "@/app/core/layout/models/search.model";
   providers: [provideIcons({ lucideSearch, lucideX })],
   templateUrl: "./global-search.html",
   host: {
+    "[class.invisible]": "isSearchBarHidden()",
+    "[class.max-md:hidden]": "isSearchBarHidden()",
     class:
       "relative ml-auto min-w-30 max-w-[420px] flex-[1_1_320px] max-lg:static max-lg:max-w-none max-lg:min-w-0 max-lg:flex-[1_1_0] max-md:order-last max-md:flex-[0_0_100%]",
   },
@@ -38,6 +43,13 @@ export class GlobalSearch {
     { initialValue: this.router.url },
   );
 
+  protected readonly isSearchBarHidden = computed<boolean>(() => {
+    this.currentUrl();
+
+    return (
+      this.getActiveRoute().snapshot.data[SEARCH_BAR_HIDDEN_DATA_KEY] ?? false
+    );
+  });
   protected readonly config = computed<SearchConfig>(() => {
     this.currentUrl();
 
