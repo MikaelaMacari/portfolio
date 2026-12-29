@@ -9,6 +9,7 @@ import { SEARCH_QUERY_PARAM } from "@/app/core/layout/models/search.constants";
 import { CountryFlag } from "@/app/pages/countries/country-flag/country-flag";
 import { getRegionCounts } from "@/app/pages/countries/country-list-state";
 import { CountryStore } from "@/app/pages/countries/country-store";
+import { NO_COUNTRIES_MESSAGE } from "@/app/pages/countries/models/country-store.constants";
 import { createPlaceholderKeys } from "@/app/shared/list-skeleton/placeholder-keys";
 import { SKELETON_THEMES } from "@/app/shared/models/list-skeleton.constants";
 import { SearchCombobox } from "@/app/shared/search-combobox/search-combobox";
@@ -55,6 +56,7 @@ export class Home {
   protected readonly searchPlaceholder = SEARCH_PLACEHOLDER;
   protected readonly loadingMessage = LOADING_MESSAGE;
   protected readonly loadErrorMessage = LOAD_ERROR_MESSAGE;
+  protected readonly noCountriesMessage = NO_COUNTRIES_MESSAGE;
   protected readonly chipTheme = SKELETON_THEMES.chip;
   protected readonly skeletonChips = createPlaceholderKeys(
     POPULAR_SKELETON_COUNT,
@@ -73,6 +75,10 @@ export class Home {
   protected readonly searchMessage = computed(() => {
     switch (this.store.status()) {
       case "loaded":
+        if (this.store.hasNoCountries()) {
+          return NO_COUNTRIES_MESSAGE;
+        }
+
         return this.matchCount() ? "" : getNoMatchMessage(this.searchText());
       case "error":
         return LOAD_ERROR_MESSAGE;

@@ -32,6 +32,7 @@ import {
   DEFAULT_ROWS_PER_PAGE,
   ROWS_PER_PAGE_VALUES,
 } from "./models/country-list.constants";
+import { NO_COUNTRIES_MESSAGE } from "./models/country-store.constants";
 import {
   COUNTRIES_SORT_OPTIONS,
   VIEW_OPTIONS,
@@ -64,6 +65,7 @@ export class CountriesPage {
   protected readonly store = inject(CountryStore);
   protected readonly rowsPerPageValues = ROWS_PER_PAGE_VALUES;
   protected readonly viewMode = VIEW_MODE;
+  protected readonly noCountriesMessage = NO_COUNTRIES_MESSAGE;
   protected readonly viewOptions = VIEW_OPTIONS;
   protected readonly sortOptions = COUNTRIES_SORT_OPTIONS;
 
