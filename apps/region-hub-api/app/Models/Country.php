@@ -21,6 +21,7 @@ class Country extends Model
         'income_level',
         'population',
         'gdp_per_capita',
+        'is_popular',
     ];
 
     public function region(): BelongsTo
@@ -32,6 +33,7 @@ class Country extends Model
     {
         return [
             'population' => 'integer',
+            'is_popular' => 'boolean',
             'gdp_per_capita' => 'decimal:2',
         ];
     }

@@ -40,8 +40,15 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate
+php artisan countries:import
 cd ../..
 pnpm dev          # runs all apps
+```
+
+With the API running, its documentation is at `http://localhost:3001/docs/api` (local environment only). After changing an API response, regenerate the TypeScript types in `packages/types`:
+
+```bash
+pnpm generate:types
 ```
 
 | App              | Local URL                                  |

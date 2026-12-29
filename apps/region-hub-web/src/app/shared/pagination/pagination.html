@@ -1,0 +1,56 @@
+<div class="flex items-center gap-1 max-md:col-start-2 max-md:row-start-2">
+  <span class="mr-2 max-md:hidden">Rows per page</span>
+  <rh-toggle-group
+    appearance="compact"
+    ariaLabel="Rows per page"
+    [options]="rowsPerPageOptions()"
+    [selected]="rowsPerPage()"
+    (selectedChange)="rowsPerPageChange.emit($event)"
+  />
+</div>
+
+<p role="status" class="max-md:col-start-1 max-md:row-start-2">
+  {{ firstItemNumber() }} to {{ lastItemNumber() }} of {{ itemCount() }}
+</p>
+
+@if (pageCount() > 1) {
+<nav
+  aria-label="Pages"
+  class="flex items-center gap-1 max-md:col-span-2 max-md:row-start-1 max-md:justify-between"
+>
+  <button
+    type="button"
+    aria-label="Previous page"
+    class="h-11 min-w-11 cursor-pointer rounded-lg text-paper-dim enabled:hover:bg-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-default disabled:opacity-35 max-md:min-w-14 max-md:border max-md:border-line-strong"
+    [disabled]="currentPage() === 1"
+    (click)="currentPageChange.emit(currentPage() - 1)"
+  >
+    <ng-icon name="lucideChevronLeft" size="18px" aria-hidden="true" class="align-middle"></ng-icon>
+  </button>
+  @for (item of pageItems(); track item.key) { @if (item.page) {
+  <button
+    type="button"
+    class="h-11 min-w-11 cursor-pointer rounded-lg text-paper-dim hover:bg-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal aria-[current=page]:bg-paper aria-[current=page]:font-semibold aria-[current=page]:text-ink max-md:hidden"
+    [attr.aria-label]="'Page ' + item.page"
+    [attr.aria-current]="item.page === currentPage() ? 'page' : null"
+    (click)="currentPageChange.emit(item.page)"
+  >
+    {{ item.page }}
+  </button>
+  } @else {
+  <span class="px-1.5 max-md:hidden">…</span>
+  } }
+  <span class="text-paper-dim md:hidden"
+    >Page {{ currentPage() }} of {{ pageCount() }}</span
+  >
+  <button
+    type="button"
+    aria-label="Next page"
+    class="h-11 min-w-11 cursor-pointer rounded-lg text-paper-dim enabled:hover:bg-ink-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal disabled:cursor-default disabled:opacity-35 max-md:min-w-14 max-md:border max-md:border-line-strong"
+    [disabled]="currentPage() === pageCount()"
+    (click)="currentPageChange.emit(currentPage() + 1)"
+  >
+    <ng-icon name="lucideChevronRight" size="18px" aria-hidden="true" class="align-middle"></ng-icon>
+  </button>
+</nav>
+}

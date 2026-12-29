@@ -1,1 +1,3 @@
 apps/region-hub-api/composer.json
+packages/types/openapi/
+packages/types/src/region-hub.ts

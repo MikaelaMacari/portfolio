@@ -1,0 +1,80 @@
+<div
+  class="flex h-15 items-center gap-3 rounded-xl border border-edge bg-ink-3 pr-2 pl-4 text-muted focus-within:border-teal focus-within:ring-1 focus-within:ring-teal"
+>
+  <ng-icon name="lucideSearch" size="18px" aria-hidden="true" class="shrink-0" />
+  <input
+    #searchInput
+    type="search"
+    role="combobox"
+    autocomplete="off"
+    aria-autocomplete="list"
+    class="h-full min-w-0 flex-1 border-none bg-transparent text-[1.05rem] text-ellipsis text-paper outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:appearance-none"
+    [attr.aria-label]="label()"
+    [attr.aria-expanded]="isExpanded()"
+    [attr.aria-controls]="listboxId"
+    [attr.aria-activedescendant]="
+      isExpanded() && matchCount() ? listboxId + '-' + activeIndex() : null
+    "
+    [placeholder]="placeholder()"
+    [value]="searchText()"
+    (input)="onSearchInput($event)"
+    (focus)="open()"
+    (blur)="close()"
+    (keydown.arrowDown)="moveActiveOption($event, 1)"
+    (keydown.arrowUp)="moveActiveOption($event, -1)"
+    (keydown.enter)="selectActiveOption()"
+    (keydown.escape)="closeOrClearSearch($event)"
+  />
+  @if (searchText()) {
+  <button
+    type="button"
+    aria-label="Clear search"
+    class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-paper-dim hover:text-paper focus-visible:outline-2 focus-visible:outline-teal"
+    (click)="clearSearch(searchInput)"
+  >
+    <ng-icon name="lucideX" size="18px" aria-hidden="true" />
+  </button>
+  }
+</div>
+
+<div
+  class="absolute inset-x-0 top-full z-20 mt-2 rounded-xl border border-line-strong bg-ink-2 p-1.5 shadow-menu"
+  [hidden]="!isExpanded()"
+  (mousedown)="$event.preventDefault()"
+>
+  <ul role="listbox" [id]="listboxId" [attr.aria-label]="label()">
+    @for (option of options(); track getOptionKey()(option)) {
+    <li
+      role="option"
+      class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 text-paper-dim aria-selected:bg-ink-4 aria-selected:text-paper"
+      [id]="listboxId + '-' + $index"
+      [attr.aria-selected]="$index === activeIndex()"
+      (mousemove)="activeIndex.set($index)"
+      (click)="selectOption($index)"
+    >
+      <ng-container
+        [ngTemplateOutlet]="optionTemplate().template"
+        [ngTemplateOutletContext]="{ $implicit: option }"
+      />
+    </li>
+    } @if (hasMoreMatches()) {
+    <li
+      role="option"
+      class="flex min-h-12 cursor-pointer items-center justify-center rounded-b-lg border-t border-line px-3 text-teal aria-selected:bg-ink-4"
+      [id]="listboxId + '-' + options().length"
+      [attr.aria-selected]="options().length === activeIndex()"
+      (mousemove)="activeIndex.set(options().length)"
+      (click)="selectOption(options().length)"
+    >
+      See all {{ matchCount() }} matches
+    </li>
+    }
+  </ul>
+  @if (message()) {
+  <p class="px-3 py-4 text-paper-dim">{{ message() }}</p>
+  }
+</div>
+
+<p role="status" class="sr-only">
+  @if (isExpanded()) { {{ message() || matchCount() + " matches" }} }
+</p>

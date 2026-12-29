@@ -1,0 +1,89 @@
+<div class="flex items-baseline justify-between gap-4 pb-3">
+  <h1 class="text-[1.65rem] md:text-3xl">Countries</h1>
+  @if (store.status() === "loaded") {
+  <p class="text-muted tabular-nums">
+    {{ filteredCountries().length }} of {{ store.countries().length }}
+  </p>
+  }
+</div>
+
+@if (store.status() === "loaded") {
+<div class="flex flex-col gap-3 pb-4 md:flex-row md:items-center">
+  <rh-toggle-group
+    appearance="pill"
+    ariaLabel="Region"
+    class="min-w-0 flex-1"
+    [options]="regionOptions()"
+    [selected]="listState().region"
+    (selectedChange)="selectRegion($event)"
+  />
+
+  <div class="flex shrink-0 items-center justify-between gap-2">
+    <rh-toggle-group
+      ariaLabel="View"
+      [options]="viewOptions"
+      [selected]="listState().view"
+      (selectedChange)="selectView($event)"
+    />
+    <rh-sort-menu
+      class="md:hidden"
+      [options]="sortOptions"
+      [selected]="listState().sort"
+      (selectedChange)="selectSort($event)"
+    />
+  </div>
+</div>
+
+@if (filteredCountries().length) {
+<div
+  #scrollArea
+  tabindex="0"
+  role="region"
+  aria-label="Country list"
+  class="scroll-area focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal"
+>
+  @if (listState().view === viewMode.table) {
+  <rh-country-table
+    [countries]="pageCountries()"
+    [sort]="listState().sort"
+    [direction]="listState().direction"
+    (sortChange)="toggleColumnSort($event)"
+  />
+  } @else {
+  <rh-country-grid [countries]="pageCountries()" />
+  }
+</div>
+<rh-pagination
+  [currentPage]="currentPage()"
+  [rowsPerPage]="listState().rowsPerPage"
+  [rowsPerPageValues]="rowsPerPageValues"
+  [itemsPerPage]="itemsPerPage()"
+  [itemCount]="filteredCountries().length"
+  (currentPageChange)="selectPage($event)"
+  (rowsPerPageChange)="selectRowsPerPage($event)"
+/>
+} @else {
+<p class="py-12 text-paper-dim">
+  No country or capital matches.
+  <button
+    type="button"
+    class="ml-2 min-h-11 cursor-pointer text-teal underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-teal"
+    (click)="clearFilters()"
+  >
+    Clear search and filters
+  </button>
+</p>
+} } @else if (store.status() === "error") {
+<p role="alert" class="py-12 text-paper-dim">
+  Countries could not be loaded.
+  <button
+    type="button"
+    class="ml-2 min-h-11 cursor-pointer text-teal underline underline-offset-3 focus-visible:outline-2 focus-visible:outline-teal"
+    (click)="store.loadCountries()"
+  >
+    Try again
+  </button>
+</p>
+} @else {
+<rh-list-skeleton label="Loading countries…" [view]="listState().view" />
+}

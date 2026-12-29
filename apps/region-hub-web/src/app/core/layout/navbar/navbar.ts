@@ -1,12 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  Injector,
-  afterNextRender,
-  inject,
-  linkedSignal,
-  viewChild,
-} from "@angular/core";
+import { Component, ElementRef, inject, viewChild } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
   NavigationEnd,
@@ -14,87 +6,42 @@ import {
   RouterLink,
   RouterLinkActive,
 } from "@angular/router";
+import { NgIcon, provideIcons } from "@ng-icons/core";
+import { lucideMenu, lucideX } from "@ng-icons/lucide";
 import { filter } from "rxjs";
 
 import { GlobalSearch } from "@/app/core/layout/global-search/global-search";
+import { NAV_LINKS } from "@/app/core/layout/models/nav-link.constants";
 import { injectIsDesktop } from "@/app/core/layout/viewport";
-
-interface NavLink {
-  label: string;
-  path: string;
-}
 
 @Component({
   selector: "rh-navbar",
-  imports: [RouterLink, RouterLinkActive, GlobalSearch],
+  imports: [RouterLink, RouterLinkActive, GlobalSearch, NgIcon],
+  providers: [provideIcons({ lucideMenu, lucideX })],
   templateUrl: "./navbar.html",
-  host: {
-    class: "contents",
-    "(document:keydown.escape)": "onEscape()",
-    "(document:click)": "onDocumentClick($event)",
-  },
+  host: { class: "contents" },
 })
 export class Navbar {
-  private readonly router = inject(Router);
-  private readonly injector = inject(Injector);
-  private readonly bar = viewChild.required<ElementRef<HTMLElement>>("bar");
-  private readonly nav = viewChild.required<ElementRef<HTMLElement>>("nav");
-  private readonly toggle =
-    viewChild.required<ElementRef<HTMLButtonElement>>("toggle");
+  private readonly navElement =
+    viewChild.required<ElementRef<HTMLElement>>("navElement");
 
   protected readonly isDesktop = injectIsDesktop();
-  protected readonly isMenuOpen = linkedSignal({
-    source: this.isDesktop,
-    computation: () => false,
-  });
-
-  protected readonly links: readonly NavLink[] = [
-    { label: "Countries", path: "/countries" },
-    { label: "Organizations", path: "/organizations" },
-    { label: "Fundings", path: "/tenders" },
-    { label: "News", path: "/news" },
-  ];
+  protected readonly links = NAV_LINKS;
 
   constructor() {
-    this.router.events
-      .pipe(
+    inject(Router)
+      .events.pipe(
         filter((event) => event instanceof NavigationEnd),
         takeUntilDestroyed(),
       )
-      .subscribe(() => this.isMenuOpen.set(false));
-  }
-
-  protected toggleMenu(): void {
-    if (this.isMenuOpen()) {
-      this.isMenuOpen.set(false);
-      return;
-    }
-
-    this.isMenuOpen.set(true);
-    afterNextRender(
-      () => this.nav().nativeElement.querySelector("a")?.focus(),
-      { injector: this.injector },
-    );
+      .subscribe(() => this.closeMenu());
   }
 
   protected closeMenu(): void {
-    this.isMenuOpen.set(false);
-  }
+    const menu = this.navElement().nativeElement;
 
-  protected onEscape(): void {
-    if (!this.isMenuOpen()) {
-      return;
-    }
-    this.isMenuOpen.set(false);
-    this.toggle().nativeElement.focus();
-  }
-
-  protected onDocumentClick(event: MouseEvent): void {
-    if (
-      this.isMenuOpen() &&
-      !this.bar().nativeElement.contains(event.target as Node)
-    ) {
-      this.isMenuOpen.set(false);
+    if (menu.hasAttribute("popover")) {
+      menu.hidePopover?.();
     }
   }
 }

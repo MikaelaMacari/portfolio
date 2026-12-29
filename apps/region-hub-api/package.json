@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "php artisan serve --port=3001",
     "lint": "php vendor/bin/pint --test && php vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
-    "test": "php artisan test"
+    "test": "php artisan test",
+    "docs:export": "php artisan scramble:export --path=../../packages/types/openapi/region-hub.json"
   }
 }

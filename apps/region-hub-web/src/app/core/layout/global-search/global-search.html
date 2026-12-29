@@ -1,14 +1,27 @@
+@if (!isSearchBarHidden()) {
 <div
-  class="flex items-center gap-2 rounded-lg border border-line-strong bg-ink-3 px-3 py-2 focus-within:border-teal"
+  class="flex min-h-11 items-center gap-2 rounded-lg border border-edge bg-ink-3 px-3 focus-within:border-teal"
 >
-  <span class="shrink-0 text-[.85rem] text-muted" aria-hidden="true">⌕</span>
+  <ng-icon name="lucideSearch" size="16px" aria-hidden="true" class="shrink-0 text-muted"></ng-icon>
   <input
-    type="text"
+    #searchInput
+    type="search"
     autocomplete="off"
-    aria-label="Search"
-    class="min-w-0 flex-1 border-none bg-transparent font-mono text-[.8rem] text-paper outline-none placeholder:text-muted"
-    [placeholder]="
-      isDesktop() ? 'Search tenders, grants, organizations, news…' : 'Search…'
-    "
+    [attr.aria-label]="config().ariaLabel"
+    class="min-w-0 flex-1 text-ellipsis [&::-webkit-search-cancel-button]:appearance-none border-none bg-transparent font-mono text-[.8rem] text-paper outline-none placeholder:text-muted"
+    [placeholder]="config().placeholder"
+    [value]="searchText()"
+    (input)="onSearchInput($event)"
   />
+  @if (searchText()) {
+  <button
+    type="button"
+    aria-label="Clear search"
+    class="-mr-2 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted hover:text-paper focus-visible:outline-2 focus-visible:outline-teal"
+    (click)="clearSearch()"
+  >
+    <ng-icon name="lucideX" size="16px" aria-hidden="true"></ng-icon>
+  </button>
+  }
 </div>
+}

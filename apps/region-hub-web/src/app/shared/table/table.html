@@ -1,0 +1,57 @@
+<table class="w-full border-collapse tabular-nums">
+  <thead class="max-md:hidden">
+    <tr>
+      @for (column of columns(); track column.key) {
+      <th
+        scope="col"
+        class="sticky top-0 z-1 border-b border-line-strong bg-ink-2 font-medium {{
+          column.headerClasses
+        }}"
+        [attr.aria-sort]="
+          column.key !== sort()
+            ? null
+            : direction() === sortDirection.ascending
+              ? 'ascending'
+              : 'descending'
+        "
+      >
+        <button
+          type="button"
+          class="inline-flex min-h-11 w-full cursor-pointer items-center gap-1.5 px-3 whitespace-nowrap focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-teal {{
+            column.align === 'end' ? 'justify-end' : 'justify-start'
+          }}"
+          [class.text-amber]="column.key === sort()"
+          [class.text-paper-dim]="column.key !== sort()"
+          (click)="sortChange.emit(column.key)"
+        >
+          {{ column.label }}
+          @if (column.key !== sort()) {
+          <span class="size-3.5"></span>
+          } @else if (direction() === sortDirection.ascending) {
+          <ng-icon name="lucideArrowUp" size="14px" aria-hidden="true" />
+          } @else {
+          <ng-icon name="lucideArrowDown" size="14px" aria-hidden="true" />
+          }
+        </button>
+      </th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track getRowKey()(row)) {
+    <tr class="relative border-b border-line text-paper-dim hover:bg-ink-3">
+      @for (column of columns(); track column.key) {
+      <td
+        class="h-13 px-3 {{ column.cellClasses }}"
+        [class.text-right]="column.align === 'end'"
+      >
+        <ng-container
+          [ngTemplateOutlet]="cellTemplates().get(column.key) ?? null"
+          [ngTemplateOutletContext]="{ $implicit: row }"
+        />
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>

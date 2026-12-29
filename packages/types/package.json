@@ -3,12 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
-  "description": "Shared domain and API contract types. To be generated from the Laravel OpenAPI spec.",
+  "description": "Shared API contract types, generated from the Laravel OpenAPI spec.",
   "exports": {
     ".": "./src/index.ts"
   },
   "types": "./src/index.ts",
   "scripts": {
+    "generate": "openapi-typescript openapi/region-hub.json --output src/region-hub.ts",
     "lint": "eslint .",
     "type-check": "tsc --noEmit"
   },
@@ -16,6 +17,7 @@
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "eslint": "catalog:",
+    "openapi-typescript": "catalog:",
     "typescript": "catalog:"
   }
 }
