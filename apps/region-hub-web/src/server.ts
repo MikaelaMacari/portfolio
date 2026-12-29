@@ -9,7 +9,12 @@ import {
 import express, { static as serveStatic } from "express";
 
 import { APP_BASE_PATH } from "./app/core/models/app.constants";
-import { DEFAULT_SERVER_PORT } from "./app/core/server/models/server.constants";
+import {
+  DEFAULT_SERVER_PORT,
+  HASHED_FILE_CACHE_CONTROL,
+  HASHED_FILE_PATTERN,
+  STATIC_MAX_AGE,
+} from "./app/core/server/models/server.constants";
 
 const browserDistFolder = join(import.meta.dirname, "../browser");
 
@@ -19,9 +24,14 @@ const angularApp = new AngularNodeAppEngine();
 app.use(
   APP_BASE_PATH,
   serveStatic(browserDistFolder, {
-    maxAge: "1y",
+    maxAge: STATIC_MAX_AGE,
     index: false,
     redirect: false,
+    setHeaders: (res, filePath) => {
+      if (HASHED_FILE_PATTERN.test(filePath)) {
+        res.setHeader("Cache-Control", HASHED_FILE_CACHE_CONTROL);
+      }
+    },
   }),
 );
 
