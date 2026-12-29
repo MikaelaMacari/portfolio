@@ -25,7 +25,18 @@ describe("CountriesPage", () => {
     }).compileComponents();
   });
 
-  async function openPage(url: string, status = 200) {
+  async function openPage(
+    url: string,
+    status = 200,
+    countries = [
+      buildCountry({ name: "Kenya" }),
+      buildCountry({
+        name: "Moldova",
+        capitalCity: "Chisinau",
+        region: europe,
+      }),
+    ],
+  ) {
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl(url);
@@ -33,16 +44,7 @@ describe("CountriesPage", () => {
     TestBed.inject(HttpTestingController)
       .expectOne("/region-intelligence/api/countries")
       .flush(
-        {
-          data: [
-            buildCountry({ name: "Kenya" }),
-            buildCountry({
-              name: "Moldova",
-              capitalCity: "Chisinau",
-              region: europe,
-            }),
-          ],
-        },
+        { data: countries },
         { status, statusText: status === 200 ? "OK" : "Server Error" },
       );
     await fixture.whenStable();
@@ -115,6 +117,13 @@ describe("CountriesPage", () => {
     await fixture.whenStable();
 
     expect(input.value).toBe("");
+  });
+
+  it("says when there are no countries yet", async () => {
+    const { element } = await openPage("/countries", 200, []);
+
+    expect(element.textContent).toContain("No countries are available yet.");
+    expect(element.querySelector("rh-toggle-group")).toBeNull();
   });
 
   it("names the active sort and shows its value under the country", async () => {

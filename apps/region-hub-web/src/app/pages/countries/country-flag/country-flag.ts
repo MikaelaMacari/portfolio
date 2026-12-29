@@ -16,8 +16,7 @@ import { SKELETON_THEMES } from "@/app/shared/models/list-skeleton.constants";
         [src]="url()"
         alt=""
         loading="lazy"
-        class="max-h-5 max-w-7 rounded-[2px] ring-1 ring-line-strong [grid-area:1/1]"
-        [class.opacity-0]="!isLoaded()"
+        class="relative max-h-5 max-w-7 rounded-[2px] ring-1 ring-line-strong [grid-area:1/1]"
         (load)="isLoaded.set(true)"
         (error)="hasFailed.set(true)"
       />

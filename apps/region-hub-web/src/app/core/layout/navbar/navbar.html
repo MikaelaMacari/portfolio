@@ -18,14 +18,14 @@
       id="siteNav"
       aria-label="Main"
       [attr.popover]="isDesktop() ? null : 'auto'"
-      class="ml-3.5 items-center gap-1 font-mono text-[.78rem] lg:flex max-lg:fixed max-lg:inset-x-0 max-lg:top-[anchor(bottom)] max-lg:bottom-auto max-lg:m-0 max-lg:w-full max-lg:flex-col max-lg:items-stretch max-lg:gap-0.5 max-lg:border-b max-lg:border-line-strong max-lg:bg-ink max-lg:px-6 max-lg:pt-2.5 max-lg:pb-3.5 max-lg:text-[.9rem] max-lg:text-paper max-lg:shadow-menu max-lg:[position-anchor:--site-header] max-lg:[&:popover-open]:flex"
+      class="ml-3.5 items-center gap-1 font-mono text-[.78rem] lg:static lg:my-0 lg:mr-0 lg:flex lg:size-auto lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:text-inherit max-lg:fixed max-lg:inset-x-0 max-lg:top-[anchor(bottom)] max-lg:bottom-auto max-lg:m-0 max-lg:w-full max-lg:flex-col max-lg:items-stretch max-lg:gap-0.5 max-lg:border-b max-lg:border-line-strong max-lg:bg-ink max-lg:px-6 max-lg:pt-2.5 max-lg:pb-3.5 max-lg:text-[.9rem] max-lg:text-paper max-lg:shadow-menu max-lg:[position-anchor:--site-header] max-lg:[&:popover-open]:flex"
     >
       @for (link of links; track link.path) {
       <a
         [routerLink]="link.path"
         routerLinkActive
         ariaCurrentWhenActive="page"
-        [attr.autofocus]="$first && !isDesktop() ? '' : null"
+        [attr.autofocus]="$first && isHydrated() && !isDesktop() ? '' : null"
         (click)="closeMenu()"
         class="rounded-md px-3 py-2 whitespace-nowrap text-muted transition-colors duration-150 hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal aria-[current=page]:bg-ink-3 aria-[current=page]:text-paper max-lg:rounded-lg max-lg:py-3.5"
         >{{ link.label }}</a
