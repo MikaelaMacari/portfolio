@@ -1,6 +1,7 @@
 import { SEARCH_QUERY_PARAM } from "@/app/core/layout/models/search.constants";
 import { SORT_DIRECTION } from "@/app/shared/models/sort.constants";
 import { VIEW_MODE } from "@/app/shared/models/view.constants";
+import { normalizeText } from "@/app/shared/text/text-search";
 
 import {
   DEFAULT_ROWS_PER_PAGE,
@@ -62,14 +63,6 @@ export function parseListState(
     page: Number.isInteger(page) && page > 0 ? page : 1,
     rowsPerPage: rowsPerPage ?? DEFAULT_ROWS_PER_PAGE,
   };
-}
-
-function normalizeText(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .toLowerCase()
-    .trim();
 }
 
 export function searchCountries(
