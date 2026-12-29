@@ -1,4 +1,11 @@
-import { Component, ElementRef, inject, viewChild } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  afterNextRender,
+  inject,
+  signal,
+  viewChild,
+} from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import {
   NavigationEnd,
@@ -27,8 +34,11 @@ export class Navbar {
 
   protected readonly isDesktop = injectIsDesktop();
   protected readonly links = NAV_LINKS;
+  protected readonly isHydrated = signal(false);
 
   constructor() {
+    afterNextRender(() => this.isHydrated.set(true));
+
     inject(Router)
       .events.pipe(
         filter((event) => event instanceof NavigationEnd),
