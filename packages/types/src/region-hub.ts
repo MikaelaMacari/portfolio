@@ -62,6 +62,7 @@ export interface components {
             slug: string;
             name: string;
             flagUrl: string | null;
+            mapUrl: string | null;
             isPopular: boolean;
             region: {
                 slug: string;

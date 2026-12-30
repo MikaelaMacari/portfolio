@@ -18,7 +18,8 @@ it('lists every country in alphabetical order with its region and figures', func
             'code' => 'KE',
             'slug' => 'kenya',
             'name' => 'Kenya',
-            'flagUrl' => 'https://flagcdn.com/ke.svg',
+            'flagUrl' => '/region-intelligence/media/flags/ke.webp',
+            'mapUrl' => '/region-intelligence/media/maps/ke.svg',
             'isPopular' => true,
             'region' => ['slug' => 'africa', 'name' => 'Africa'],
             'capitalCity' => null,
@@ -46,7 +47,8 @@ it('returns one country with its region and figures', function () {
             'code' => 'MD',
             'slug' => 'moldova',
             'name' => 'Moldova',
-            'flagUrl' => 'https://flagcdn.com/md.svg',
+            'flagUrl' => '/region-intelligence/media/flags/md.webp',
+            'mapUrl' => '/region-intelligence/media/maps/md.svg',
             'isPopular' => false,
             'region' => ['slug' => 'europe', 'name' => 'Europe'],
             'capitalCity' => 'Chisinau',
@@ -56,12 +58,30 @@ it('returns one country with its region and figures', function () {
         ]]);
 });
 
-it('gives no flag for a country without one', function () {
+it('gives a map but no flag for a country without one', function () {
     Country::factory()->create(['slug' => 'channel-islands', 'iso2_code' => 'JG']);
 
     $this->getJson('/api/countries/channel-islands')
         ->assertOk()
-        ->assertJsonPath('data.flagUrl', null);
+        ->assertJsonPath('data.flagUrl', null)
+        ->assertJsonPath('data.mapUrl', '/region-intelligence/media/maps/jg.svg');
+});
+
+it('gives no address for files that do not exist', function () {
+    Country::factory()->create(['slug' => 'atlantis', 'iso2_code' => 'ZZ']);
+
+    $this->getJson('/api/countries/atlantis')
+        ->assertOk()
+        ->assertJsonPath('data.flagUrl', null)
+        ->assertJsonPath('data.mapUrl', null);
+});
+
+it('has a map and a flag for every listed country', function () {
+    $data = json_decode(file_get_contents(database_path('data/countries.json')), true);
+    $codes = collect($data['regions'])->flatten()->map(fn (string $code) => strtolower($code));
+
+    expect($codes->reject(fn (string $code) => is_file(public_path("media/maps/{$code}.svg")))->values()->all())->toBe([])
+        ->and($codes->reject(fn (string $code) => is_file(public_path("media/flags/{$code}.webp")))->values()->all())->toBe(['jg']);
 });
 
 it('responds with 404 for an unknown country', function () {
