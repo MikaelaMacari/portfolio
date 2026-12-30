@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
         destination: `${regionIntelligenceApiUrl}/api/:path*`,
       },
       {
+        source: "/region-intelligence/media/:path*",
+        destination: `${regionIntelligenceApiUrl}/media/:path*`,
+      },
+      {
         source: "/region-intelligence",
         destination: `${regionIntelligenceWebUrl}/region-intelligence/`,
       },

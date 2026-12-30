@@ -8,6 +8,7 @@ export function buildCountry(overrides: Partial<Country> = {}): Country {
     slug: name.toLowerCase().replace(/[^a-z]+/g, "-"),
     name,
     flagUrl: null,
+    mapUrl: null,
     isPopular: false,
     region: { slug: "africa", name: "Africa" },
     capitalCity: null,

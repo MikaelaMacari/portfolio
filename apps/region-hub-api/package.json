@@ -7,6 +7,10 @@
     "dev": "php artisan serve --port=3001",
     "lint": "php vendor/bin/pint --test && php vendor/bin/phpstan analyse --no-progress --memory-limit=1G",
     "test": "php artisan test",
-    "docs:export": "php artisan scramble:export --path=../../packages/types/openapi/region-hub.json"
+    "docs:export": "php artisan scramble:export --path=../../packages/types/openapi/region-hub.json",
+    "media:build": "node scripts/build-media.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.2"
   }
 }

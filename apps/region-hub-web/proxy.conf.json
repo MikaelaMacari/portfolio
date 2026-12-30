@@ -3,5 +3,10 @@
     "target": "http://localhost:3001",
     "secure": false,
     "pathRewrite": { "^/region-intelligence": "" }
+  },
+  "/region-intelligence/media/**": {
+    "target": "http://localhost:3001",
+    "secure": false,
+    "pathRewrite": { "^/region-intelligence": "" }
   }
 }

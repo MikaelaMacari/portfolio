@@ -9,9 +9,9 @@ use Illuminate\Support\Str;
 
 class CountryResource extends JsonResource
 {
-    private const FLAG_URL = 'https://flagcdn.com';
+    private const FLAG_PATH = 'flags/%s.webp';
 
-    private const CODES_WITHOUT_FLAG = ['JG'];
+    private const MAP_PATH = 'maps/%s.svg';
 
     public function toArray(Request $request): array
     {
@@ -21,7 +21,8 @@ class CountryResource extends JsonResource
             'code' => $country->iso2_code,
             'slug' => $country->slug,
             'name' => $country->name,
-            'flagUrl' => $this->flagUrl(),
+            'flagUrl' => $this->mediaUrl(self::FLAG_PATH),
+            'mapUrl' => $this->mediaUrl(self::MAP_PATH),
             'isPopular' => $country->is_popular,
             'region' => $country->region->only(['slug', 'name']),
             'capitalCity' => $country->capital_city,
@@ -36,14 +37,14 @@ class CountryResource extends JsonResource
         return $this->resource;
     }
 
-    private function flagUrl(): ?string
+    private function mediaUrl(string $pathPattern): ?string
     {
-        $code = $this->country()->iso2_code;
+        $path = sprintf($pathPattern, Str::lower($this->country()->iso2_code));
 
-        if (in_array($code, self::CODES_WITHOUT_FLAG, true)) {
+        if (! is_file(public_path("media/{$path}"))) {
             return null;
         }
 
-        return self::FLAG_URL.'/'.Str::lower($code).'.svg';
+        return config('media.url')."/{$path}";
     }
 }

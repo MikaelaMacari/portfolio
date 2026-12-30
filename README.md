@@ -58,9 +58,22 @@ pnpm generate:types
 | `region-hub-api` | http://localhost:3001/api                  |
 
 The portfolio proxies `/region-intelligence` to the Angular app and
-`/region-intelligence/api` to the API. To override the targets, set
+`/region-intelligence/api` and `/region-intelligence/media` to the API. To override the targets, set
 `REGION_INTELLIGENCE_WEB_URL` and `REGION_INTELLIGENCE_API_URL` in
 `apps/web/.env.local` or in the host's settings. `.env.example` lists them.
+
+### Country flags and maps
+
+The API serves the files in `apps/region-hub-api/public/media`, which are kept in
+the repository. Rebuild them after the country list changes:
+
+```bash
+pnpm --filter ./apps/region-hub-api media:build
+```
+
+Maps are drawn from [Natural Earth](https://www.naturalearthdata.com) boundaries
+(public domain) and flags come from [flagcdn.com](https://flagcdn.com). To serve
+the files from another address, set `MEDIA_URL` for the API.
 
 ## Scripts (run from the repo root)
 

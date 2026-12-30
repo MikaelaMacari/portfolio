@@ -162,6 +162,12 @@
                             "null"
                         ]
                     },
+                    "mapUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
                     "isPopular": {
                         "type": "boolean"
                     },
@@ -210,6 +216,7 @@
                     "slug",
                     "name",
                     "flagUrl",
+                    "mapUrl",
                     "isPopular",
                     "region",
                     "capitalCity",
