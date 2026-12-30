@@ -32,7 +32,7 @@ class CountryResource extends JsonResource
         ];
     }
 
-    private function country(): Country
+    protected function country(): Country
     {
         return $this->resource;
     }

@@ -31,7 +31,7 @@ it('lists every country in alphabetical order with its region and figures', func
 
 it('returns one country with its region and figures', function () {
     $europe = Region::factory()->create(['name' => 'Europe', 'slug' => 'europe']);
-    Country::factory()->for($europe)->create([
+    $moldova = Country::factory()->for($europe)->create([
         'name' => 'Moldova',
         'slug' => 'moldova',
         'iso2_code' => 'MD',
@@ -39,7 +39,11 @@ it('returns one country with its region and figures', function () {
         'income_level' => 'Upper middle income',
         'population' => 2377108,
         'gdp_per_capita' => 8561.58,
+        'description' => "A country.\nIts capital is Chisinau.",
+        'description_url' => 'https://en.wikipedia.org/wiki/Moldova',
     ]);
+    $moldova->yearlyFigures()->create(['year' => 2025, 'population' => 2377108]);
+    $moldova->yearlyFigures()->create(['year' => 2005, 'population' => 2900000, 'gdp_per_capita' => 1050.5]);
 
     $this->getJson('/api/countries/moldova')
         ->assertOk()
@@ -55,6 +59,12 @@ it('returns one country with its region and figures', function () {
             'incomeLevel' => 'Upper middle income',
             'population' => 2377108,
             'gdpPerCapita' => 8561.58,
+            'description' => "A country.\nIts capital is Chisinau.",
+            'descriptionUrl' => 'https://en.wikipedia.org/wiki/Moldova',
+            'history' => [
+                ['year' => 2005, 'population' => 2900000, 'gdpPerCapita' => 1050.5],
+                ['year' => 2025, 'population' => 2377108, 'gdpPerCapita' => null],
+            ],
         ]]);
 });
 
@@ -64,7 +74,10 @@ it('gives a map but no flag for a country without one', function () {
     $this->getJson('/api/countries/channel-islands')
         ->assertOk()
         ->assertJsonPath('data.flagUrl', null)
-        ->assertJsonPath('data.mapUrl', '/region-intelligence/media/maps/jg.svg');
+        ->assertJsonPath('data.mapUrl', '/region-intelligence/media/maps/jg.svg')
+        ->assertJsonPath('data.description', null)
+        ->assertJsonPath('data.descriptionUrl', null)
+        ->assertJsonPath('data.history', []);
 });
 
 it('gives no address for files that do not exist', function () {

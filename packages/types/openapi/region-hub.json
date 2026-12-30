@@ -60,14 +60,14 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "`CountryResource`",
+                        "description": "`CountryDetailResource`",
                         "content": {
                             "application/json": {
                                 "schema": {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/components/schemas/CountryResource"
+                                            "$ref": "#/components/schemas/CountryDetailResource"
                                         }
                                     },
                                     "required": [
@@ -144,6 +144,109 @@
     },
     "components": {
         "schemas": {
+            "CountryDetailResource": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "flagUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "mapUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "isPopular": {
+                        "type": "boolean"
+                    },
+                    "region": {
+                        "type": "object",
+                        "properties": {
+                            "slug": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "slug",
+                            "name"
+                        ]
+                    },
+                    "capitalCity": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "incomeLevel": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "population": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "gdpPerCapita": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    },
+                    "description": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "descriptionUrl": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "history": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CountryYearlyFigureResource"
+                        }
+                    }
+                },
+                "required": [
+                    "code",
+                    "slug",
+                    "name",
+                    "flagUrl",
+                    "mapUrl",
+                    "isPopular",
+                    "region",
+                    "capitalCity",
+                    "incomeLevel",
+                    "population",
+                    "gdpPerCapita",
+                    "description",
+                    "descriptionUrl",
+                    "history"
+                ],
+                "title": "CountryDetailResource"
+            },
             "CountryResource": {
                 "type": "object",
                 "properties": {
@@ -225,6 +328,32 @@
                     "gdpPerCapita"
                 ],
                 "title": "CountryResource"
+            },
+            "CountryYearlyFigureResource": {
+                "type": "object",
+                "properties": {
+                    "year": {
+                        "type": "integer"
+                    },
+                    "population": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "gdpPerCapita": {
+                        "type": [
+                            "number",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "year",
+                    "population",
+                    "gdpPerCapita"
+                ],
+                "title": "CountryYearlyFigureResource"
             }
         },
         "responses": {

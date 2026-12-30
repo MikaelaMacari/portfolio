@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CountryDetailResource;
 use App\Http\Resources\CountryResource;
 use App\Models\Country;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class CountryController extends Controller
@@ -15,8 +17,11 @@ class CountryController extends Controller
         return CountryResource::collection($countries);
     }
 
-    public function show(Country $country): CountryResource
+    public function show(Country $country): CountryDetailResource
     {
-        return new CountryResource($country->load('region'));
+        return new CountryDetailResource($country->load([
+            'region',
+            'yearlyFigures' => fn (HasMany $figures) => $figures->orderBy('year'),
+        ]));
     }
 }
