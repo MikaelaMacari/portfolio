@@ -29,8 +29,9 @@ function worldBankPage(array $rows): array
 function fakeWorldBank(array $countries, array $population = ['KEN' => 1], array $gdp = ['KEN' => 1]): void
 {
     $toRows = fn (array $values) => collect($values)
-        ->map(fn ($value, $iso3) => ['countryiso3code' => $iso3, 'value' => $value])
-        ->values()
+        ->flatMap(fn ($value, $iso3) => collect(is_array($value) ? $value : [2024 => $value])
+            ->map(fn ($yearValue, $year) => ['countryiso3code' => $iso3, 'date' => (string) $year, 'value' => $yearValue])
+            ->values())
         ->all();
 
     Http::fake([
@@ -75,6 +76,35 @@ it('corrects outdated capital names and keeps the others', function () {
 
     expect(Country::query()->orderBy('iso2_code')->pluck('capital_city', 'iso2_code')->all())
         ->toBe(['KE' => 'Nairobi', 'UA' => 'Kyiv']);
+});
+
+it('stores the yearly figures and skips years without any', function () {
+    fakeWorldBank(
+        [worldBankCountry('KE', 'KEN', 'Kenya')],
+        ['KEN' => [2005 => 36000000, 2006 => null, 2007 => 38000000]],
+        ['KEN' => [2005 => 520.4567, 2007 => null]],
+    );
+
+    $this->artisan('countries:import')->assertSuccessful();
+
+    $figures = Country::query()->sole()->yearlyFigures()->orderBy('year')->get();
+
+    expect($figures->map->only(['year', 'population', 'gdp_per_capita'])->all())->toBe([
+        ['year' => 2005, 'population' => 36000000, 'gdp_per_capita' => '520.46'],
+        ['year' => 2007, 'population' => 38000000, 'gdp_per_capita' => null],
+    ]);
+    Http::assertSent(fn ($request) => str_contains(urldecode($request->url()), 'date=2005:'.now()->year));
+});
+
+it('updates saved yearly figures instead of duplicating them', function () {
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['KEN' => [2005 => 36000000]]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    Http::swap(new Factory);
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['KEN' => [2005 => 36500000]]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    expect(Country::query()->sole()->yearlyFigures()->where('year', 2005)->sole()->population)->toBe(36500000);
 });
 
 it('stores no income level for an unclassified country', function () {
