@@ -41,6 +41,7 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate
 php artisan countries:import
+php artisan countries:import-descriptions
 cd ../..
 pnpm dev          # runs all apps
 ```

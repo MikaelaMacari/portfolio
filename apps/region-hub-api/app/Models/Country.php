@@ -23,6 +23,8 @@ class Country extends Model
         'population',
         'gdp_per_capita',
         'is_popular',
+        'description',
+        'description_url',
     ];
 
     public function region(): BelongsTo

@@ -264,5 +264,12 @@
     "NC": "Nouméa",
     "UA": "Kyiv"
   },
+  "wikipediaTitles": {
+    "FM": "Federated States of Micronesia",
+    "GE": "Georgia (country)",
+    "IE": "Republic of Ireland",
+    "MF": "Collectivity of Saint Martin",
+    "PS": "Palestine"
+  },
   "popular": ["KE", "BR", "PH", "ID"]
 }
