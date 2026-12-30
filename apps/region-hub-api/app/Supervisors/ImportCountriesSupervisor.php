@@ -82,7 +82,9 @@ class ImportCountriesSupervisor
             ->get()
             ->keyBy('year');
 
-        foreach (array_keys($population + $gdpPerCapita) as $year) {
+        $years = array_keys($population + $gdpPerCapita);
+
+        foreach ($years as $year) {
             $figure = $this->yearlyFigureHydrator->hydrate(
                 $savedFigures->get($year) ?? new CountryYearlyFigure(['country_id' => $country->id]),
                 $year,
@@ -90,6 +92,10 @@ class ImportCountriesSupervisor
                 gdpPerCapita: $gdpPerCapita[$year] ?? null,
             );
             $figure->save();
+        }
+
+        if ($years !== []) {
+            $country->yearlyFigures()->whereNotIn('year', $years)->delete();
         }
     }
 

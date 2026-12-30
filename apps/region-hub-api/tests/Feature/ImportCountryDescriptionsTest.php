@@ -88,6 +88,39 @@ it('waits as long as Wikipedia asks before trying again', function () {
     Http::assertSentCount(2);
 });
 
+it('fails at once when Wikipedia asks for a long wait', function () {
+    Country::factory()->create(['name' => 'Kenya', 'iso2_code' => 'KE']);
+    Http::fake(['*' => Http::response(status: 429, headers: ['Retry-After' => '3600'])]);
+
+    $this->artisan('countries:import-descriptions')
+        ->expectsOutputToContain('Import failed')
+        ->assertFailed();
+
+    Sleep::assertNeverSlept();
+    Http::assertSentCount(1);
+});
+
+it('treats redirects that point at each other as a missing page', function () {
+    Country::factory()->create(['name' => 'Kenya', 'iso2_code' => 'KE']);
+    Http::fake(['*' => Http::response(wikipediaResponse(
+        [['title' => 'Other', 'missing' => true]],
+        [['from' => 'Kenya', 'to' => 'Other'], ['from' => 'Other', 'to' => 'Kenya']],
+    ))]);
+
+    $this->artisan('countries:import-descriptions')
+        ->expectsOutputToContain('No page for: KE')
+        ->assertSuccessful();
+});
+
+it('says which project is asking', function () {
+    Country::factory()->create(['name' => 'Kenya', 'iso2_code' => 'KE']);
+    Http::fake(['*' => Http::response(wikipediaResponse([wikipediaPage('Kenya', 'A country.')]))]);
+
+    $this->artisan('countries:import-descriptions')->assertSuccessful();
+
+    Http::assertSent(fn ($request) => str_contains($request->header('User-Agent')[0], 'github.com'));
+});
+
 it('fails with a message when Wikipedia stays unavailable', function () {
     Country::factory()->create(['name' => 'Kenya', 'iso2_code' => 'KE']);
     Http::fake(['*' => Http::response(status: 503)]);

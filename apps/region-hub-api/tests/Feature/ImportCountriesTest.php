@@ -107,6 +107,28 @@ it('updates saved yearly figures instead of duplicating them', function () {
     expect(Country::query()->sole()->yearlyFigures()->where('year', 2005)->sole()->population)->toBe(36500000);
 });
 
+it('removes saved years that World Bank no longer returns', function () {
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['KEN' => [2005 => 36000000, 2006 => 37000000]], ['KEN' => [2006 => 500]]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    Http::swap(new Factory);
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['KEN' => [2006 => 37000000]], ['KEN' => [2006 => 500]]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    expect(Country::query()->sole()->yearlyFigures()->pluck('year')->all())->toBe([2006]);
+});
+
+it('keeps saved years when World Bank returns no history for a country', function () {
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['KEN' => [2005 => 36000000]], ['KEN' => [2005 => 500]]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    Http::swap(new Factory);
+    fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya')], ['EGY' => 1], ['EGY' => 1]);
+    $this->artisan('countries:import')->assertSuccessful();
+
+    expect(Country::query()->sole()->yearlyFigures()->pluck('year')->all())->toBe([2005]);
+});
+
 it('stores no income level for an unclassified country', function () {
     fakeWorldBank([worldBankCountry('KE', 'KEN', 'Kenya', income: 'Not classified')]);
 

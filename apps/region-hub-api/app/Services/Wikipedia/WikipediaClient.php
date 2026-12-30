@@ -14,11 +14,13 @@ class WikipediaClient
 
     private const API_URL = 'https://en.wikipedia.org/w/api.php';
 
-    private const USER_AGENT = 'RegionHubImport/1.0';
+    private const USER_AGENT = 'RegionHubImport/1.0 (https://github.com/MikaelaMacari/portfolio)';
 
     private const ATTEMPTS = 5;
 
     private const DEFAULT_WAIT_SECONDS = 30;
+
+    private const MAXIMUM_WAIT_SECONDS = 60;
 
     public function fetchIntroductions(array $titles): array
     {
@@ -26,8 +28,9 @@ class WikipediaClient
             ->withUserAgent(self::USER_AGENT)
             ->retry(
                 self::ATTEMPTS,
-                fn (int $attempt, Throwable $exception) => $this->waitMilliseconds($exception),
-                fn (Throwable $exception) => $this->isTemporary($exception),
+                fn (int $attempt, Throwable $exception) => $this->waitSeconds($exception) * 1000,
+                fn (Throwable $exception) => $this->isTemporary($exception)
+                    && $this->waitSeconds($exception) <= self::MAXIMUM_WAIT_SECONDS,
             )
             ->get(self::API_URL, [
                 'action' => 'query',
@@ -58,12 +61,7 @@ class WikipediaClient
         $introductions = [];
 
         foreach ($titles as $title) {
-            $finalTitle = $title;
-
-            while (isset($renamed[$finalTitle])) {
-                $finalTitle = $renamed[$finalTitle];
-            }
-
+            $finalTitle = $this->followRenames($title, $renamed);
             $page = $pages[$finalTitle] ?? null;
 
             if (empty($page['extract']) || isset($page['pageprops']['disambiguation'])) {
@@ -76,13 +74,25 @@ class WikipediaClient
         return $introductions;
     }
 
-    private function waitMilliseconds(Throwable $exception): int
+    private function followRenames(string $title, array $renamed): string
+    {
+        $visited = [];
+
+        while (isset($renamed[$title]) && ! isset($visited[$title])) {
+            $visited[$title] = true;
+            $title = $renamed[$title];
+        }
+
+        return $title;
+    }
+
+    private function waitSeconds(Throwable $exception): int
     {
         $seconds = $exception instanceof RequestException
             ? (int) $exception->response->header('Retry-After')
             : 0;
 
-        return ($seconds ?: self::DEFAULT_WAIT_SECONDS) * 1000;
+        return $seconds ?: self::DEFAULT_WAIT_SECONDS;
     }
 
     private function isTemporary(Throwable $exception): bool
