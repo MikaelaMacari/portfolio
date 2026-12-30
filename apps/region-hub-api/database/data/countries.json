@@ -258,5 +258,11 @@
     "VN": "Vietnam",
     "YE": "Yemen"
   },
+  "capitals": {
+    "AL": "Tirana",
+    "GU": "Hagåtña",
+    "NC": "Nouméa",
+    "UA": "Kyiv"
+  },
   "popular": ["KE", "BR", "PH", "ID"]
 }

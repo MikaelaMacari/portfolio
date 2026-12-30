@@ -45,6 +45,7 @@ class ImportCountriesSupervisor
                     Country::query()->firstOrNew(['iso2_code' => $code]),
                     $row,
                     name: $data['names'][$code] ?? $row['name'],
+                    capitalCity: $data['capitals'][$code] ?? ($row['capitalCity'] ?: null),
                     population: $population[$row['id']] ?? null,
                     gdpPerCapita: $gdpPerCapita[$row['id']] ?? null,
                     isPopular: in_array($code, $data['popular'], true),

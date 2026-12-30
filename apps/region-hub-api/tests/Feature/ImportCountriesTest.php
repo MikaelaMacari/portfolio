@@ -9,7 +9,7 @@ use Illuminate\Support\Sleep;
 
 uses(RefreshDatabase::class);
 
-function worldBankCountry(string $iso2, string $iso3, string $name, string $regionId = 'SSF', string $income = 'Lower middle income'): array
+function worldBankCountry(string $iso2, string $iso3, string $name, string $regionId = 'SSF', string $income = 'Lower middle income', string $capital = ''): array
 {
     return [
         'id' => $iso3,
@@ -17,7 +17,7 @@ function worldBankCountry(string $iso2, string $iso3, string $name, string $regi
         'name' => $name,
         'region' => ['id' => $regionId],
         'incomeLevel' => ['value' => $income],
-        'capitalCity' => '',
+        'capitalCity' => $capital,
     ];
 }
 
@@ -63,6 +63,18 @@ it('imports countries with their region and figures', function () {
         ->and($kenya->capital_city)->toBeNull()
         ->and($kenya->is_popular)->toBeTrue()
         ->and(Country::query()->where('iso2_code', 'EG')->sole()->name)->toBe('Egypt');
+});
+
+it('corrects outdated capital names and keeps the others', function () {
+    fakeWorldBank([
+        worldBankCountry('UA', 'UKR', 'Ukraine', capital: 'Kiev'),
+        worldBankCountry('KE', 'KEN', 'Kenya', capital: 'Nairobi'),
+    ]);
+
+    $this->artisan('countries:import')->assertSuccessful();
+
+    expect(Country::query()->orderBy('iso2_code')->pluck('capital_city', 'iso2_code')->all())
+        ->toBe(['KE' => 'Nairobi', 'UA' => 'Kyiv']);
 });
 
 it('stores no income level for an unclassified country', function () {
