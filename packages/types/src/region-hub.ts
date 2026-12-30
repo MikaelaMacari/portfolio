@@ -56,6 +56,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** CountryDetailResource */
+        CountryDetailResource: {
+            code: string;
+            slug: string;
+            name: string;
+            flagUrl: string | null;
+            mapUrl: string | null;
+            isPopular: boolean;
+            region: {
+                slug: string;
+                name: string;
+            };
+            capitalCity: string | null;
+            incomeLevel: string | null;
+            population: number | null;
+            gdpPerCapita: number | null;
+            description: string | null;
+            descriptionUrl: string | null;
+            history: components["schemas"]["CountryYearlyFigureResource"][];
+        };
         /** CountryResource */
         CountryResource: {
             code: string;
@@ -70,6 +90,12 @@ export interface components {
             };
             capitalCity: string | null;
             incomeLevel: string | null;
+            population: number | null;
+            gdpPerCapita: number | null;
+        };
+        /** CountryYearlyFigureResource */
+        CountryYearlyFigureResource: {
+            year: number;
             population: number | null;
             gdpPerCapita: number | null;
         };
@@ -129,14 +155,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description `CountryResource` */
+            /** @description `CountryDetailResource` */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": {
-                        data: components["schemas"]["CountryResource"];
+                        data: components["schemas"]["CountryDetailResource"];
                     };
                 };
             };

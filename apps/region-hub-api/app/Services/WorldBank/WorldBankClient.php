@@ -14,6 +14,8 @@ class WorldBankClient
 
     private const AGGREGATE_REGION_ID = 'NA';
 
+    private const HISTORY_ROWS_PER_PAGE = 20000;
+
     public function fetchCountries(): array
     {
         return array_values(array_filter(
@@ -27,6 +29,23 @@ class WorldBankClient
         $rows = $this->fetchRows("country/all/indicator/{$indicator}", ['mrnev' => 1]);
 
         return array_column($rows, 'value', 'countryiso3code');
+    }
+
+    public function fetchIndicatorHistory(string $indicator, int $firstYear): array
+    {
+        $rows = $this->fetchRows("country/all/indicator/{$indicator}", [
+            'date' => $firstYear.':'.now()->year,
+            'per_page' => self::HISTORY_ROWS_PER_PAGE,
+        ]);
+        $history = [];
+
+        foreach ($rows as $row) {
+            if ($row['value'] !== null) {
+                $history[$row['countryiso3code']][(int) $row['date']] = $row['value'];
+            }
+        }
+
+        return $history;
     }
 
     private function fetchRows(string $path, array $query = []): array
